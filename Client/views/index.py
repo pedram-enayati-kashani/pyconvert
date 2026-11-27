@@ -4,11 +4,11 @@ from App_panel.models.PostModel import Post
 from Admin_panel.helpers.client.search import get_result_query
 from Admin_panel.helpers.client.helper_client import get_site_info_value
 from Admin_panel.helpers.client.schema import homePageSchema
-from Admin_panel.helpers.client.Page import getPostPage
+from Admin_panel.helpers.client.Page import getPostPage, getPage
 
 
 def index(request):
-    data = getPostPage("home", 10)
+    data = getPostPage("home",10)
     schema = homePageSchema(request,data)
     context = {
         "title": get_site_info_value("title"),

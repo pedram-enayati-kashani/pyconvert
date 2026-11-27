@@ -76,7 +76,7 @@ class SectionForm(forms.ModelForm):
 
     type = forms.TypedChoiceField(
         choices=[
-            ('post', _('All')),
+            ('post', _('Post')),
             ('no_post', _('Without post')),
             ('last_news', _('Last posts')),
             ('most_visited', _('Most visited')),

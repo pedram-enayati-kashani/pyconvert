@@ -20,6 +20,7 @@ urlpatterns = [
     path("captcha/", include("captcha.urls")),
 ]
 
+# i18n_patterns
 urlpatterns += (
     path('', include("Client.urls")),
     path('admin/', include('Admin_panel.urls')),

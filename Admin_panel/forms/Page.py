@@ -31,6 +31,7 @@ class PageForm(forms.ModelForm):
 
     body = forms.CharField(
         label=_("Description"),
+        required=False,
         widget=CKEditor5Widget(config_name='default'),
     )
 

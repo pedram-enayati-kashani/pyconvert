@@ -1,0 +1,206 @@
+{% extends "layouts/layouts.html" %}
+{% load site_info static %}
+{% block meta %}
+    <meta name="robots" content="index, follow">
+    <meta name="description" content="{{ page.description_seo|default:page.body|truncatechars:160 }}">
+    <link rel="canonical" href="{{ request.build_absolute_uri }}">
+    <meta property="og:title" content="{{ page.title_seo|default:page.title|truncatechars:60  }}">
+    <meta property="og:description" content="{{ page.description_seo|default:page.body|truncatechars:160 }}">
+    {% if page.image %}
+        <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ page.image.url }}">
+    {% endif %}
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+        {{ schema|safe }}
+    </script>
+    <title>{% title page.title_seo page.title  %}</title>
+{% endblock %}
+{% block content %}
+<main>
+    <!-- Page heading -->
+    <section class="page-hero relative isolate overflow-hidden">
+      <div class="pointer-events-none absolute -right-28 top-0 h-80 w-80 rounded-full bg-violet-400/20 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-32 left-0 h-96 w-96 rounded-full bg-sky-300/25 blur-3xl"></div>
+
+      <div class="relative mx-auto max-w-7xl px-5 pb-10 pt-9 lg:px-8 lg:pb-14 lg:pt-12">
+        <nav aria-label="مسیر صفحه" class="mb-6 text-xs font-medium text-slate-500">
+          <a href="/Client/static" class="transition hover:text-violet-700">خانه</a>
+          <span class="mx-2 text-slate-300">/</span>
+          <a href="/tools/" class="transition hover:text-violet-700">ابزارها</a>
+          <span class="mx-2 text-slate-300">/</span>
+          <span class="text-violet-700">تبدیل فرمت تصویر</span>
+        </nav>
+
+        <div class="mx-auto max-w-3xl text-center">
+          <span class="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-white/75 px-4 py-2 text-xs font-bold text-violet-700 shadow-sm">
+            <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+            ابزار آنلاین تبدیل تصویر
+          </span>
+          <h1 class="mt-5 text-3xl font-black leading-[1.6] tracking-tight text-slate-950 sm:text-4xl lg:text-5xl">
+            تبدیل فرمت تصاویر
+            <span class="bg-gradient-to-l from-violet-700 to-blue-500 bg-clip-text text-transparent">آنلاین و آسان</span>
+          </h1>
+          <p class="mx-auto mt-4 max-w-2xl text-sm leading-8 text-slate-600 sm:text-base">
+            تصویر خود را بارگذاری کنید، فرمت خروجی را انتخاب کنید و فایل تبدیل‌شده را دریافت کنید.
+            همه مراحل کار با رابط کاربری ساده PyConvert انجام می‌شود.
+          </p>
+          <div class="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs font-medium text-slate-600 sm:text-sm">
+            <span class="flex items-center gap-2"><span class="text-emerald-600">✓</span> بدون نصب نرم‌افزار</span>
+            <span class="flex items-center gap-2"><span class="text-emerald-600">✓</span> پشتیبانی از فرمت‌های رایج</span>
+            <span class="flex items-center gap-2"><span class="text-emerald-600">✓</span> سازگار با موبایل و دسکتاپ</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main tool + advertising sidebar -->
+    <section id="converter" class="mx-auto max-w-7xl scroll-mt-8 px-5 py-10 lg:px-8 lg:py-14">
+      <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_300px] xl:gap-8">
+
+        <!-- React owns ONLY this converter widget -->
+        <div class="min-w-0">
+          <div class="overflow-hidden rounded-[2rem] border border-violet-100 bg-white shadow-[0_18px_55px_rgba(74,54,180,.13)]">
+            <div class="border-b border-violet-100 bg-gradient-to-l from-violet-50 via-white to-blue-50 px-5 py-5 sm:px-8">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs font-bold text-violet-700">ابزار تبدیل فرمت</div>
+                  <h2 class="mt-1 text-xl font-black text-slate-950 sm:text-2xl">تصویرت را به فرمت دلخواه تبدیل کن</h2>
+                </div>
+                <span class="rounded-full border border-emerald-100 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700">رابط کاربری React</span>
+              </div>
+            </div>
+
+            <div class="p-4 sm:p-8">
+              <!--
+                React mount point:
+                Mount your React converter component here.
+                All upload, preview, output-format selection, submit/progress,
+                error handling and download interactions belong inside this root.
+                Keep the surrounding page (header, ads, SEO text and footer) in Django templates.
+              -->
+              <div
+                id="image-converter-root"
+                data-tool="image-converter"
+                data-upload-url=""
+                data-convert-url=""
+                class="min-h-[390px]"
+                aria-label="ابزار بارگذاری و تبدیل تصویر"
+              >
+                <noscript>
+                  <div class="rounded-2xl border border-violet-200 bg-violet-50 p-6 text-center text-sm leading-7 text-violet-900">
+                    برای استفاده از ابزار تبدیل تصویر، JavaScript مرورگر را فعال کنید.
+                  </div>
+                </noscript>
+              </div>
+            </div>
+          </div>
+
+          <!-- Short reassurance row outside React -->
+          <div class="mt-5 grid gap-3 sm:grid-cols-3">
+            <div class="flex items-center gap-3 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-violet-100 text-violet-700">↗</span>
+              <div><div class="text-sm font-extrabold text-slate-800">روند ساده</div><div class="mt-1 text-xs text-slate-500">چند مرحله تا دریافت خروجی</div></div>
+            </div>
+            <div class="flex items-center gap-3 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-sky-100 text-sky-700">◇</span>
+              <div><div class="text-sm font-extrabold text-slate-800">انتخاب فرمت</div><div class="mt-1 text-xs text-slate-500">متناسب با نیاز فایل</div></div>
+            </div>
+            <div class="flex items-center gap-3 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-100 text-emerald-700">✓</span>
+              <div><div class="text-sm font-extrabold text-slate-800">دریافت آسان</div><div class="mt-1 text-xs text-slate-500">دانلود فایل نهایی</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Advertising sidebar: managed by Django/admin -->
+        <aside class="ad-sticky space-y-5" aria-label="تبلیغات و پیشنهادها">
+          <div class="ad-slot flex min-h-[360px] flex-col items-center justify-center rounded-3xl px-5 py-7 text-center">
+            <span class="grid h-14 w-14 place-items-center rounded-2xl bg-white text-violet-600 shadow-sm">
+              <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M3 10v4h4l10 4V6L7 10H3Z"></path><path d="m7 14 2 6h4l-2-5"></path><path d="M20 9c1 1 1 5 0 6"></path>
+              </svg>
+            </span>
+            <span class="mt-4 text-xs font-black tracking-widest text-violet-600">ADVERTISEMENT</span>
+            <h2 class="mt-2 text-lg font-black text-slate-800">جایگاه تبلیغات</h2>
+            <p class="mt-2 max-w-[220px] text-xs leading-7 text-slate-500">
+              بنر یا محتوای تبلیغاتی عمودی در این قسمت نمایش داده می‌شود.
+            </p>
+            <span class="mt-4 rounded-full bg-white/80 px-3 py-1 text-[11px] font-semibold text-slate-400">پیشنهاد: 300 × 600 پیکسل</span>
+          </div>
+
+          <div class="rounded-3xl border border-violet-100 bg-gradient-to-br from-violet-50 to-sky-50 p-5">
+            <div class="text-xs font-bold text-violet-700">ابزارهای دیگر</div>
+            <h3 class="mt-2 text-base font-black text-slate-900">ابزارهای بیشتر PyConvert</h3>
+            <div class="mt-4 space-y-2">
+              <a href="/tools/image-compressor/" class="flex items-center justify-between rounded-xl border border-white bg-white/80 px-3 py-3 text-sm font-bold text-slate-700 transition hover:border-violet-200 hover:text-violet-700">
+                فشرده‌سازی تصویر <span class="text-violet-600">←</span>
+              </a>
+              <a href="/tools/image-enhancer/" class="flex items-center justify-between rounded-xl border border-white bg-white/80 px-3 py-3 text-sm font-bold text-slate-700 transition hover:border-violet-200 hover:text-violet-700">
+                بهبود کیفیت تصویر <span class="text-violet-600">←</span>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SEO/help content remains server-rendered by Django -->
+    <section class="border-y border-violet-50 bg-gradient-to-b from-violet-50/60 to-white py-14">
+      <div class="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[minmax(0,1fr)_320px] lg:px-8">
+        <article class="max-w-3xl">
+          <span class="inline-flex rounded-full bg-violet-100 px-4 py-2 text-xs font-bold text-violet-700">راهنمای تبدیل تصویر</span>
+          <h2 class="mt-4 text-2xl font-black leading-relaxed text-slate-950 sm:text-3xl">چرا فرمت تصویر را تغییر دهیم؟</h2>
+          <p class="mt-4 text-sm leading-8 text-slate-600">
+            فرمت تصویر روی حجم فایل، کیفیت بصری، شفافیت و سازگاری آن با نرم‌افزارها و وب‌سایت‌ها اثر می‌گذارد.
+            برای مثال، WebP معمولاً برای استفاده در وب انتخاب مناسبی است؛ PNG از شفافیت پشتیبانی می‌کند و
+            JPEG برای بسیاری از عکس‌های معمولی کاربرد دارد.
+          </p>
+
+          <h3 class="mt-7 text-lg font-extrabold text-slate-900">کدام فرمت برای تصویر من مناسب است؟</h3>
+          <div class="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+            <div class="grid grid-cols-[90px_1fr] border-b border-slate-100 bg-slate-50 px-4 py-3 text-xs font-extrabold text-slate-600">
+              <span>فرمت</span><span>کاربرد معمول</span>
+            </div>
+            <div class="grid grid-cols-[90px_1fr] border-b border-slate-100 px-4 py-3 text-sm">
+              <strong class="text-violet-700">WebP</strong><span class="leading-7 text-slate-600">کاهش حجم تصاویر برای استفاده در وب، با پشتیبانی از شفافیت.</span>
+            </div>
+            <div class="grid grid-cols-[90px_1fr] border-b border-slate-100 px-4 py-3 text-sm">
+              <strong class="text-emerald-700">PNG</strong><span class="leading-7 text-slate-600">تصاویر نیازمند پس‌زمینه شفاف و گرافیک‌هایی با لبه‌های واضح.</span>
+            </div>
+            <div class="grid grid-cols-[90px_1fr] px-4 py-3 text-sm">
+              <strong class="text-blue-700">JPG</strong><span class="leading-7 text-slate-600">عکس‌های معمولی و مواردی که حجم کمتر اهمیت دارد.</span>
+            </div>
+          </div>
+          <p class="mt-5 text-xs leading-7 text-slate-400">
+            توجه: فرمت‌های قابل انتخاب و محدودیت‌های تبدیل باید با قابلیت واقعی Backend هماهنگ شوند.
+            تبدیل به برخی فرمت‌ها ممکن است شفافیت یا بخشی از اطلاعات تصویر را تغییر دهد.
+          </p>
+        </article>
+
+        <aside class="space-y-4">
+          <div class="rounded-3xl border border-violet-100 bg-white p-5 shadow-sm">
+            <div class="grid h-11 w-11 place-items-center rounded-2xl bg-violet-100 text-xl text-violet-700">?</div>
+            <h3 class="mt-4 font-black text-slate-900">چطور از ابزار استفاده کنم؟</h3>
+            <ol class="mt-3 space-y-3 text-sm leading-7 text-slate-600">
+              <li><span class="ml-2 font-black text-violet-600">۱.</span> تصویر را در ابزار بارگذاری کنید.</li>
+              <li><span class="ml-2 font-black text-violet-600">۲.</span> فرمت خروجی موردنظر را انتخاب کنید.</li>
+              <li><span class="ml-2 font-black text-violet-600">۳.</span> درخواست تبدیل را ارسال کنید.</li>
+              <li><span class="ml-2 font-black text-violet-600">۴.</span> فایل تبدیل‌شده را دریافت کنید.</li>
+            </ol>
+          </div>
+          <div class="ad-slot flex min-h-[250px] flex-col items-center justify-center rounded-3xl p-5 text-center">
+            <span class="text-xs font-black text-violet-600">جایگاه تبلیغات</span>
+            <p class="mt-2 text-sm font-bold text-slate-600">تبلیغ مکمل</p>
+            <span class="mt-2 text-[11px] text-slate-400">پیشنهاد: 300 × 250 پیکسل</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'client/reacts/main.jsx' %}"></script>
+{% endblock %}
+

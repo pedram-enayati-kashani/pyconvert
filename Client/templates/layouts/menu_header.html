@@ -1,19 +1,13 @@
 {% if links and menu %}
-    <nav id="headerNav" class="bg-[oklch(44.6%_0.043_257.281)]/70 lg:bg-transparent">
-        <div>
-            <div class="hidden closeIcon">
-                <span>
-                    {% include 'svg/close.html'%}
-                </span>
-            </div>
-            <ul class="p-0 m-0 flex items-center gap-4">
+    <nav id="mainNav" class="absolute right-0 top-full hidden w-full border-t border-slate-100 bg-white p-5 shadow-xl md:static md:block md:w-auto md:border-0 md:bg-transparent md:p-0 md:shadow-none">
+        <ul class="flex flex-col gap-5 text-sm font-semibold text-slate-700 md:flex-row md:items-center md:gap-8">
                 {% if links %}
                     {% for link in links %}
                         <li>
                             <a href="{{ link.url }}"
                                {% if link.rel %}rel="{{ link.rel }}"{% endif %}
                                {% if link.target_blank %}target="_blank"{% endif %}
-                               class="text-white font-bold lg:font-extrabold hover:text-[oklch(91%_0.096_180.426)] text-md lg:text-lg {% if request.path == link.url %}active{% endif %}">{{ link.title }}</a>
+                               class="nav-link text-violet-700 {% if request.path == link.url %}active{% endif %}">{{ link.title }}</a>
                             {% if link.children.all %}
                                 <ul class="sub-menu">
                                     {% for sub in link.children.all %}
@@ -30,6 +24,6 @@
                     {% endfor %}
                 {% endif %}
             </ul>
-        </div>
+
     </nav>
 {% endif %}

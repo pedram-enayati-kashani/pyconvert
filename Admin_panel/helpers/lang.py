@@ -6,4 +6,6 @@ def getLang():
     available_langs = [code for code, name in settings.LANGUAGES]
     if lang not in available_langs:
         lang = 'fa'
+
+
     return lang

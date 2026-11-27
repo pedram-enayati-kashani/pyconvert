@@ -296,9 +296,10 @@ THUMBNAIL_ENGINE="Admin_panel.helpers.thumbnail_engine.WatermarkEngine"
 # ============================================
 VITE_PROTOCOL = env.str("VITE_DEV_PROTOCOL", default="http")
 
-MANIFEST_FILE = BASE_DIR / "static" / "dist" / ".vite" / "manifest.json"
+MANIFEST_FILE = BASE_DIR / "static" / "client" / "dist" / "manifest.json"
+
 if not MANIFEST_FILE.exists():
-    MANIFEST_FILE = BASE_DIR / "static" / "dist" / "manifest.json"
+    MANIFEST_FILE = BASE_DIR / "static" / "client" / "dist" / "manifest.json"
 
 DJANGO_VITE = {
     "default": {

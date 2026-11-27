@@ -1,0 +1,48 @@
+{% load cache watermark_tags %}
+
+<section id="why-us" class="scroll-mt-24 bg-gradient-to-b from-violet-50/70 to-white py-16">
+    <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-2 lg:px-8">
+        <div class="relative">
+            <div class="absolute -inset-5 rounded-[2rem] bg-gradient-to-tr from-violet-200/70 to-sky-200/70 blur-2xl"></div>
+            <div class="relative overflow-hidden rounded-[2rem] shadow-soft">
+                {% render_image section.image False section.title 400 500 'h-72 w-full object-cover sm:h-96'%}
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent"></div>
+                <div class="absolute bottom-6 right-6 text-white">
+                    <div class="text-sm text-white/80">یک تجربه ساده و سریع</div>
+                    <div class="mt-1 text-2xl font-black">همه ابزارها، یک‌جا</div>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <span class="inline-flex rounded-full bg-violet-100 px-4 py-2 text-sm font-bold text-violet-700">چرا PyConvert؟</span>
+            <h2 class="mt-5 text-3xl font-black leading-relaxed text-slate-950 sm:text-4xl">ابزارهای کاربردی برای مدیریت
+                بهتر تصاویر</h2>
+            <p class="mt-4 leading-8 text-slate-600">PyConvert با تمرکز بر سادگی و دسترسی سریع طراحی شده است تا بدون نصب
+                نرم‌افزار، کارهای رایج مربوط به تصاویر را انجام بدهی.</p>
+
+            <div class="mt-8 grid gap-5 sm:grid-cols-2">
+                <div class="flex gap-3">
+                    <span class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-violet-100 text-xl text-violet-700">⚡</span>
+                    <div><h3 class="font-extrabold">سریع و ساده</h3>
+                        <p class="mt-1 text-sm leading-6 text-slate-500">روند کار روشن و بدون مراحل اضافه</p></div>
+                </div>
+                <div class="flex gap-3">
+                    <span class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-emerald-100 text-xl text-emerald-700">♢</span>
+                    <div><h3 class="font-extrabold">توجه به کیفیت</h3>
+                        <p class="mt-1 text-sm leading-6 text-slate-500">کنترل بهتر خروجی متناسب با ابزار</p></div>
+                </div>
+                <div class="flex gap-3">
+                    <span class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-sky-100 text-xl text-sky-700">▣</span>
+                    <div><h3 class="font-extrabold">بدون نصب</h3>
+                        <p class="mt-1 text-sm leading-6 text-slate-500">استفاده از طریق مرورگر</p></div>
+                </div>
+                <div class="flex gap-3">
+                    <span class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-amber-100 text-xl text-amber-700">✓</span>
+                    <div><h3 class="font-extrabold">رابط کاربری ساده</h3>
+                        <p class="mt-1 text-sm leading-6 text-slate-500">قابل استفاده در موبایل و دسکتاپ</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

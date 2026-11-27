@@ -1,4 +1,4 @@
-from django.urls import path
+from django.urls import path, include
 from django.views.generic import TemplateView
 from Client.views.index import index, SearchView, RobotsTXT
 from Client.views.pages import AboutView, contact, PageView, ContactViewToken, ContactTokenReply
@@ -27,4 +27,5 @@ urlpatterns = [
     path("category",categories,name="categories"),
     path("category/<str:cat_slug>",CategoryView.as_view(),name="category"),
     path("robots.txt",RobotsTXT,name="robots"),
+    path('tools/', include("Client.urls_list.tools")),
 ]

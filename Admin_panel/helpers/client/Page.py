@@ -16,6 +16,7 @@ def getPage(slug):
             Page.objects.filter(
                 slug=slug,
                 status="active",
+                lang=getLang(),
             ).only("slug","title","body","title_seo","description_seo","image").order_by("id")
         )
 
@@ -31,7 +32,8 @@ def getPostPage(slug, limit=None):
     page = get_object_or_404(
         Page.objects.only("id", "slug", "title", "body", "title_seo", "description_seo", "image"),
         slug=slug,
-        status="active"
+        status="active",
+        lang=getLang(),
     )
     post_queryset = Post.objects.filter(status="published", pages=page).only(
         "id", "slug", "title", "body", "title_search", "summery_search", "image","watermark"

@@ -1,53 +1,23 @@
 jQuery(document).ready(function($){
     
-    // search form
-    searchForm();
+    const menuBtn = document.getElementById('menuBtn');
+    const mainNav = document.getElementById('mainNav');
 
-    // navbar menu
-    navbar();
-    
-    // comment
-    $('.comments .commentCol .answerButton').click(function() {
-        let $comment = $(this).closest('.commentCol');
-        let $answerForm = $comment.find('.answerForm');
-    
-        if ($answerForm.hasClass('active')) {
-            $answerForm.removeClass('active');
-        } else {
-            $answerForm.addClass('active');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = !mainNav.classList.contains('hidden');
+      mainNav.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    // Close mobile menu after selecting a navigation link.
+    mainNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth < 768) {
+          mainNav.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
         }
+      });
     });
-
-    $('.answerForm .cancel').click(function(e){
-        $(this).closest('.answerForm').removeClass('active');
-    });
-
-    // move button send comment form and contact
-    moveButtons('#commentForm .submitComment');
-    moveButtons('#contactForm #submitContact');
-    successSendComment("#commentForm",'.commentForm > .successFullSend');
-    successSendComment("form.subComment",".answerForm > .successFullSend");
-    successSendContact("#contactForm",".commentForm .successFullSend");
-    imageSlider();
-
-    preloader();
-
-    // related-content
-    relatedContent();
-
-    // moveTableInDiv
-    moveTableInDiv();
-
-    // swiperSliderMainPage();
-
-    getTitleInSingleForList();
-
-    refreshCaptcha();
-
-    setupAjaxCSRF();
-
-    initVideoPlayers();
-    initAudioPlayers();
 
 });
 

@@ -39,7 +39,9 @@ def get_site_info_value(key):
 
         cache.set("site_info", site_info, 14400)
 
-    return site_info.get(key)
+    if site_info.get(key):
+        return site_info.get(key)
+    return None
 
 def Get_menu_builder_links(menu_name,link_name=None):
     """
