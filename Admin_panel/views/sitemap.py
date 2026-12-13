@@ -101,14 +101,18 @@ class PagesSitemap(Sitemap):
         return Page.objects.filter(status='active',lang=lang).order_by("-id")
 
     def location(self, obj):
-        if obj.slug == "home":
-            return reverse("Client:home")
-        elif obj.slug == "about":
-            return reverse("Client:about")
-        elif obj.slug == "contact":
-            return reverse("Client:contact")
-        else:
-            return reverse("Client:page", kwargs={"page_slug": obj.slug})
+        static_routes = {
+            "home": "Client:home",
+            "about": "Client:about",
+            "contact": "Client:contact",
+            "rent": "Client:rent",
+            "sell-buy": "Client:sell-buy",
+        }
+
+        if obj.slug in static_routes:
+            return reverse(static_routes[obj.slug])
+
+        return reverse("Client:page", kwargs={"page_slug": obj.slug})
 
     def priority(self, obj):
         if obj.slug == "home":

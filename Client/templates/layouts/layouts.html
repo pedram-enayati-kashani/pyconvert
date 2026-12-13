@@ -9,8 +9,7 @@
     <link rel="stylesheet" href="{% static 'client/styles/styles.css' %}">
     {% render_partial "Client.views.component.head_mata" %}
     {% render_partial "Client.views.component.faveicon" %}
-    {% vite_hmr_client %}
-    {% vite_asset 'client/assets/js/main.jsx' %}
+   {% vite_asset 'client/assets/js/main.jsx' %}
     {% block meta %}{% endblock %}
 </head>
 <body class="bg-white text-slate-900 antialiased">

@@ -27,10 +27,14 @@
             <a href="{% url 'Admin_panel:post-create' %}" class="createLink">{% translate "Create a new post" %}</a>
         </header>
         <div class="filter-form mb-4">
-            <form class="d-flex align-items-center gap-1 flex-wrap" method="GET" action="{% url 'Admin_panel:post-query' %}">
+            <form class="d-flex align-items-center gap-1 flex-wrap gap-2" method="GET" action="{% url 'Admin_panel:post-query' %}">
                 <div class="d-flex align-items-center gap-1">
                     {{ filter_form.status.label_tag }}
                     {{ filter_form.status }}
+                </div>
+                <div class="d-flex align-items-center gap-1">
+                    {{ filter_form.section.label_tag }}
+                    {{ filter_form.section }}
                 </div>
                 <div class="d-flex align-items-center gap-1">
                     {{ filter_form.title.label_tag }}

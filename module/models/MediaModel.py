@@ -47,39 +47,13 @@ class Media(models.Model):
         return f"media/{directory}/{instance.media_key}{extension}"
 
     title = models.CharField(max_length=60, null=True, blank=True)
-
-    media_key = models.CharField(
-        max_length=32,
-        unique=True,
-        editable=False,
-        blank=True,
-    )
-
-    media = models.FileField(
-        upload_to=upload_media,
-        verbose_name="فایل رسانه",
-        blank=True,
-        null=True,
-    )
-
-    media_type = models.CharField(
-        max_length=10,
-        choices=MEDIA_TYPE_CHOICES,
-        editable=False,
-        db_index=True,
-        blank=True,
-        null=True,
-        verbose_name="نوع رسانه",
-    )
-
-    status = models.CharField(
-        max_length=10,
-        choices=STATUS_CHOICES,
-        default=STATUS_ACTIVE,
-        db_index=True,
-        verbose_name="وضعیت",
-    )
-    lang = models.CharField(max_length=2, default='fa', db_index=True,null=True, blank=True)
+    meta_title = models.CharField(max_length=60, null=True, blank=True)
+    meta_alt = models.CharField(max_length=60, null=True, blank=True)
+    media_key = models.CharField(max_length=32, unique=True, editable=False, blank=True)
+    media = models.FileField(upload_to=upload_media, verbose_name="فایل رسانه", blank=True, null=True)
+    media_type = models.CharField(max_length=10, choices=MEDIA_TYPE_CHOICES, editable=False, db_index=True, blank=True, null=True, verbose_name="نوع رسانه")
+    status = models.CharField(max_length=10, choices=STATUS_CHOICES, default=STATUS_ACTIVE, db_index=True, verbose_name="وضعیت")
+    lang = models.CharField(max_length=2, default='fa', db_index=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="تاریخ ایجاد")
     updated_at = models.DateTimeField(auto_now=True, verbose_name="آخرین بروزرسانی")
 

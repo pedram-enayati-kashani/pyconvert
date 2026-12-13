@@ -12,7 +12,7 @@ from django.template.loader import render_to_string
 from django.utils.translation import get_language
 from django.conf import settings
 from module.models.FormBuilder import Form
-from Admin_panel.forms.Post import PostForm, PostGalleryFormSet
+from Admin_panel.forms.Post import PostForm, PostGalleryFormSet, PostFAQFormSet
 from Admin_panel.forms.Filter import FilterForm
 from Admin_panel.helpers.pager import get_visible_page_numbers
 from Admin_panel.mixin.auth import AdminRequiredMixin, AdminOrAuthorRequiredMixin
@@ -111,16 +111,22 @@ class Create(AdminOrAuthorRequiredMixin, CreateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-
         if self.request.POST:
             context['gallery_formset'] = PostGalleryFormSet(
                 self.request.POST,
                 self.request.FILES,
                 prefix='gallery_items',
             )
+            context['faq_formset'] = PostFAQFormSet(
+                self.request.POST,
+                prefix='faqs',
+            )
         else:
             context['gallery_formset'] = PostGalleryFormSet(
                 prefix='gallery_items',
+            )
+            context['faq_formset'] = PostFAQFormSet(
+                prefix='faqs',
             )
 
         FormModel, _, _, _ = self.get_form_builder_models()
@@ -145,6 +151,11 @@ class Create(AdminOrAuthorRequiredMixin, CreateView):
             prefix='gallery_items',
         )
 
+        faq_formset = PostFAQFormSet(
+            request.POST,
+            prefix='faqs',
+        )
+
         form_id = request.POST.get('selected_form')
         _, _, Field, _ = self.get_form_builder_models()
 
@@ -161,7 +172,7 @@ class Create(AdminOrAuthorRequiredMixin, CreateView):
 
                 if field.required and not value:
                     dynamic_errors.append(
-                        f"فیلد «{field.label}» الزامی است."
+                        _("Field '%(label)s' is required.") % {'label': field.label}
                     )
                     continue
 
@@ -175,34 +186,42 @@ class Create(AdminOrAuthorRequiredMixin, CreateView):
                     elif field.field_type == 'number':
                         if not value.lstrip('-').replace('.', '', 1).isdigit():
                             raise ValidationError(
-                                'لطفاً یک عدد معتبر وارد کنید.'
+                                _('Please enter a valid number.')
                             )
 
                 except ValidationError as error:
                     message = getattr(
                         error,
                         'message',
-                        'مقدار واردشده معتبر نیست.',
+                        _('The entered value is not valid.'),
                     )
                     dynamic_errors.append(
-                        f'خطا در «{field.label}»: {message}'
+                        _('Error in \'%(label)s\': %(message)s') % {'label': field.label, 'message': message}
                     )
 
-        if form.is_valid() and gallery_formset.is_valid() and not dynamic_errors:
-            return self.form_valid(form, gallery_formset)
+        if form.is_valid() and gallery_formset.is_valid() and faq_formset.is_valid() and not dynamic_errors:
+            return self.form_valid(form, gallery_formset, faq_formset)
 
         for error in dynamic_errors:
             form.add_error(None, error)
 
         return self.form_invalid(form)
 
-    def form_valid(self, form, gallery_formset=None):
+    def form_valid(self, form, gallery_formset=None, faq_formset=None):
         with transaction.atomic():
             self.object = form.save()
 
             if gallery_formset:
                 gallery_formset.instance = self.object
                 gallery_formset.save()
+
+            if faq_formset:
+                faq_formset.instance = self.object
+                faq_formset.save()
+
+                for form_obj in faq_formset.deleted_forms:
+                    if form_obj.instance.pk:
+                        form_obj.instance.delete()
 
             form_id = self.request.POST.get('selected_form')
             _, Assignment, Field, Value = self.get_form_builder_models()
@@ -232,6 +251,7 @@ class Create(AdminOrAuthorRequiredMixin, CreateView):
                         )
 
         return HttpResponseRedirect(self.get_success_url())
+
 
 class Update(AdminOrAuthorRequiredMixin, UpdateView):
     template_name = 'admin_panel/posts/edit.html'
@@ -272,10 +292,19 @@ class Update(AdminOrAuthorRequiredMixin, UpdateView):
                 instance=self.object,
                 prefix='gallery_items',
             )
+            context['faq_formset'] = PostFAQFormSet(
+                self.request.POST,
+                instance=self.object,
+                prefix='faqs',
+            )
         else:
             context['gallery_formset'] = PostGalleryFormSet(
                 instance=self.object,
                 prefix='gallery_items',
+            )
+            context['faq_formset'] = PostFAQFormSet(
+                instance=self.object,
+                prefix='faqs',
             )
 
         FormModel, Assignment, Field, Value = self.get_form_builder_models()
@@ -310,7 +339,6 @@ class Update(AdminOrAuthorRequiredMixin, UpdateView):
                     status='active',
                 ).order_by('order', 'id')
 
-                # مقدارهای فیلدهای همین پست
                 context['form_values'] = {
                     item.field_id: item.value
                     for item in Value.objects.filter(
@@ -335,6 +363,12 @@ class Update(AdminOrAuthorRequiredMixin, UpdateView):
             prefix='gallery_items',
         )
 
+        faq_formset = PostFAQFormSet(
+            request.POST,
+            instance=self.object,
+            prefix='faqs',
+        )
+
         self.dynamic_errors_dict = {}
         form_id = request.POST.get('selected_form')
         _, _, Field, _ = self.get_form_builder_models()
@@ -350,7 +384,7 @@ class Update(AdminOrAuthorRequiredMixin, UpdateView):
 
                 if field.required and not value:
                     self.dynamic_errors_dict[field.id] = (
-                        f"فیلد «{field.label}» الزامی است."
+                            _("Field '%(label)s' is required.") % {'label': field.label}
                     )
                     continue
 
@@ -364,7 +398,7 @@ class Update(AdminOrAuthorRequiredMixin, UpdateView):
                     elif field.field_type == 'number':
                         if not value.lstrip('-').replace('.', '', 1).isdigit():
                             raise ValidationError(
-                                'لطفاً یک عدد معتبر وارد کنید.'
+                                _('Please enter a valid number.')
                             )
 
                 except ValidationError as error:
@@ -374,18 +408,26 @@ class Update(AdminOrAuthorRequiredMixin, UpdateView):
                         str(error),
                     )
 
-        if form.is_valid() and gallery_formset.is_valid() and not self.dynamic_errors_dict:
-            return self.form_valid(form, gallery_formset)
+        if form.is_valid() and gallery_formset.is_valid() and faq_formset.is_valid() and not self.dynamic_errors_dict:
+            return self.form_valid(form, gallery_formset, faq_formset)
 
-        return self.form_invalid(form, gallery_formset=gallery_formset)
+        return self.form_invalid(form, gallery_formset=gallery_formset, faq_formset=faq_formset)
 
-    def form_valid(self, form, gallery_formset=None):
+    def form_valid(self, form, gallery_formset=None, faq_formset=None):
         with transaction.atomic():
             self.object = form.save()
 
             if gallery_formset:
                 gallery_formset.instance = self.object
                 gallery_formset.save()
+
+            if faq_formset:
+                faq_formset.instance = self.object
+                faq_formset.save()
+                # حذف ردیف‌های تیک‌خورده
+                for form_obj in faq_formset.deleted_forms:
+                    if form_obj.instance.pk:
+                        form_obj.instance.delete()
 
             form_id = self.request.POST.get('selected_form')
             _, Assignment, Field, Value = self.get_form_builder_models()
@@ -408,14 +450,12 @@ class Update(AdminOrAuthorRequiredMixin, UpdateView):
                     ).strip()
 
                     if value:
-                        # ایجاد یا ویرایش مقدار فیلد برای همین پست
                         Value.objects.update_or_create(
                             post=self.object,
                             field=field,
                             defaults={'value': value},
                         )
                     else:
-                        # اگر ادمین مقدار را پاک کرد، مقدار دیتابیس هم حذف شود
                         Value.objects.filter(
                             post=self.object,
                             field=field,
@@ -423,17 +463,20 @@ class Update(AdminOrAuthorRequiredMixin, UpdateView):
 
         return HttpResponseRedirect(self.get_success_url())
 
-    def form_invalid(self, form, gallery_formset=None):
+    def form_invalid(self, form, gallery_formset=None, faq_formset=None):
         context = self.get_context_data(form=form)
 
         context['gallery_formset'] = (
-            gallery_formset
-            or context.get('gallery_formset')
+                gallery_formset
+                or context.get('gallery_formset')
+        )
+
+        context['faq_formset'] = (
+                faq_formset
+                or context.get('faq_formset')
         )
 
         return self.render_to_response(context)
-
-
 
 class Query(AdminOrAuthorRequiredMixin, ListView):
     template_name = 'admin_panel/posts/index.html'
@@ -449,9 +492,13 @@ class Query(AdminOrAuthorRequiredMixin, ListView):
         if self.form.is_valid():
             status_filter = self.form.cleaned_data.get('status', 'all')
             title_filter = self.form.cleaned_data.get('title', '').strip()
+            section = self.form.cleaned_data.get('section', '')
 
             if status_filter != 'all':
                 queryset = queryset.filter(status=status_filter)
+
+            if section:
+                queryset = queryset.filter(section=section)
 
             if title_filter:
                 queryset = queryset.filter(title__icontains=title_filter)

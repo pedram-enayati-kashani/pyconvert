@@ -10,7 +10,7 @@ class ContactUs(models.Model):
     email = models.EmailField(max_length=300, verbose_name='ایمیل فرستنده')
     full_name = models.CharField(max_length=300, verbose_name='نام و نام خانوادگی')
     status = models.CharField(max_length=15, default='pending', verbose_name='وضعیت تیکت')
-    lang = models.CharField(max_length=2, default='fa', db_index=True,null=True, blank=True)
+    lang = models.CharField(max_length=2, default='fa', db_index=True, blank=True)
     saw = models.CharField(max_length=10, default='not-see', verbose_name='وضعیت مشاهده ادمین')
     created_at = models.DateTimeField(verbose_name='تاریخ ایجاد تیکت', auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True, verbose_name='آخرین بروزرسانی')

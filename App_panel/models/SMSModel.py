@@ -4,7 +4,7 @@ class SMSSettings(models.Model):
     username = models.CharField(max_length=150, verbose_name="نام کاربری",blank=True, null=True)
     password = models.CharField(max_length=150, verbose_name="رمز عبور",blank=True, null=True)
     body_id = models.CharField(max_length=50, verbose_name="شناسه الگو",blank=True, null=True)
-    lang = models.CharField(max_length=2, default='fa', db_index=True, null=True, blank=True)
+    lang = models.CharField(max_length=2, default='fa', db_index=True, blank=True)
     status = models.CharField(max_length=10, db_index=True, default='inactive',
                               verbose_name="فعال / غیرفعال")
 

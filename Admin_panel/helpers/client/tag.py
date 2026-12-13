@@ -3,6 +3,8 @@ from django.core.cache import cache
 from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404
 from Admin_panel.helpers.lang import getLang
+from django.db.models import Prefetch, Q
+from django.utils import timezone
 
 def get_tag_posts_all(slug, page, per_page=15):
     version_key = f"tag_posts_version:{getLang()}:{slug}"
@@ -18,9 +20,10 @@ def get_tag_posts_all(slug, page, per_page=15):
             'title', 'title_seo', 'image', 'description', 'description_seo', 'slug'
         ).order_by("id")
     )
-
+    published_filter = Q(published_at__isnull=True) | Q(published_at__lte=timezone.now())
     posts = (
         Post.objects
+        .filter(published_filter)
         .filter(tags=tag, status="published")
         .only('title','image','summery','created_at','slug','watermark')
         .order_by("-updated_at")

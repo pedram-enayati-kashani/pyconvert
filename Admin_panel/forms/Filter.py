@@ -1,4 +1,5 @@
 from django import forms
+from App_panel.models.SectionModel import Section
 from django.utils.translation import gettext_lazy as _
 
 class FilterForm(forms.Form):
@@ -23,4 +24,14 @@ class FilterForm(forms.Form):
             'class': 'form-control',
             'placeholder': _('Search in title...')
         }),
+    )
+
+    section = forms.ModelChoiceField(
+        queryset=Section.objects.filter(status='active',type="post"),
+        label=_("Section"),
+        empty_label=_("Select a section..."),
+        error_messages={
+            'required': _("Section selection is required."),
+        },
+        widget=forms.Select(attrs={'class': 'form-control'})
     )

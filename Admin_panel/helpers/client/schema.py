@@ -19,6 +19,7 @@ def base_schema(data):
                 "@id": f"{data['base_url']}/#organization",
                 "name": data["organization_name"],
                 "url": data["base_url"],
+                "alternateName": get_site_info_value("alternate_names") or [],
                 "logo": {
                     "@type": "ImageObject",
                     "url": data["logo"]
@@ -28,7 +29,8 @@ def base_schema(data):
                 "@type": "WebSite",
                 "@id": f"{data['base_url']}/#website",
                 "url": data["base_url"],
-                "name": data["site_title"],
+                "name": data["organization_name"],
+                "alternateName": get_site_info_value("alternate_names") or [],
                 "publisher": {
                     "@id": f"{data['base_url']}/#organization"
                 }
@@ -136,7 +138,31 @@ def web_page_schema(data):
         }
     }
 
-def get_post_schema(data, related_posts=None):
+def faq_schema(data, faqs):
+    """
+    Generate FAQPage schema for a post.
+    """
+    if not faqs:
+        return None
+
+    main_entity = []
+    for faq in faqs:
+        main_entity.append({
+            "@type": "Question",
+            "name": faq.question,
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": faq.answer
+            }
+        })
+
+    return {
+        "@type": "FAQPage",
+        "@id": f"{data['post_url']}#faq",
+        "mainEntity": main_entity
+    }
+
+def get_post_schema(data, related_posts=None, faqs=None):
     """
     Generate structured data for a single content/detail page.
 
@@ -179,6 +205,11 @@ def get_post_schema(data, related_posts=None):
                 for index, post in enumerate(related_posts[:10], start=1)
             ]
         })
+
+    if faqs:
+        faq_data = faq_schema(data, faqs)
+        if faq_data:
+            full_schema["@graph"].append(faq_data)
 
     return clean_schema(full_schema)
 
@@ -251,7 +282,7 @@ def homePageSchema(request,data):
     else:
         return ""
 
-def singlePostSchema(request,post,related_posts):
+def singlePostSchema(request,post,related_posts, faqs=None):
     schema_data = {
         "base_url": f"{request.scheme}://{request.get_host()}",
         "organization_name": get_site_info_value("title"),
@@ -277,7 +308,7 @@ def singlePostSchema(request,post,related_posts):
         for item in related_posts[:10]
     ]
 
-    schema = get_post_schema(schema_data, related_posts=related_posts_data)
+    schema = get_post_schema(schema_data, related_posts=related_posts_data, faqs=faqs)
     return json.dumps(schema, ensure_ascii=False) if schema else ""
 
 def post_page_schema(request,page,posts):

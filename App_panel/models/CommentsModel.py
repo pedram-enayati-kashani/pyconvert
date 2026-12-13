@@ -22,7 +22,7 @@ class Comments(models.Model):
     parent = models.ForeignKey('self',on_delete=models.CASCADE,related_name="children",null=True, blank=True)
     post = models.ForeignKey(Post,on_delete=models.CASCADE,related_name="comments",null=True, blank=True)
     body = models.TextField(verbose_name='نظر',blank=True)
-    lang = models.CharField(max_length=2, choices=LANG_CHOICES, default='fa', db_index=True,null=True, blank=True)
+    lang = models.CharField(max_length=2, choices=LANG_CHOICES, default='fa', db_index=True, blank=True)
     response = models.TextField(verbose_name='متن پاسخ', null=True, blank=True)
     status = models.CharField(max_length=10, choices=STATUS_CHOICES,db_index=True, default='pending', verbose_name="تایید / رد")
     saw = models.CharField(max_length=10, choices=SAW_CHOICES, default='not-see', verbose_name="مشاهده شده / مشاهده نشده")

@@ -5,7 +5,7 @@ from .CategoriesModel import Category
 from .CommentsModel import Comments
 from .ContactUsModel import ContactUs, ContactMessage
 from .PageModel import Page
-from .PostModel import Post
+from .PostModel import Post, PostGallery, PostFAQ
 from .SectionModel import Section
 from .TagModel import Tag
 from .SiteInfoModel import SiteInfo

@@ -6,6 +6,7 @@ from django.contrib.sites.models import Site
 from django.urls import reverse_lazy
 from django.utils.translation import get_language
 from django.conf import settings
+from django.utils import translation
 from App_panel.mixin.Panel_auth import AppPanelRequiredMixin
 from App_panel.models.SiteInfoModel import SiteInfo
 from App_panel.models.EmailModel import EmailSettings

@@ -16,6 +16,7 @@
     </script>
     <title>{% title page.title_seo page.title  %}</title>
 {% endblock %}
+
 {% block content %}
 <main>
     <!-- Page heading -->
@@ -72,15 +73,10 @@
             </div>
 
             <div class="p-4 sm:p-8">
-              <!--
-                React mount point:
-                Mount your React converter component here.
-                All upload, preview, output-format selection, submit/progress,
-                error handling and download interactions belong inside this root.
-                Keep the surrounding page (header, ads, SEO text and footer) in Django templates.
-              -->
+              <!-- ✅ نقطه اتصال React (تغییر یافته) -->
               <div
-                id="image-converter-root"
+                id="react-app-root"
+                data-component="ImageConverter"
                 data-tool="image-converter"
                 data-upload-url=""
                 data-convert-url=""
@@ -199,8 +195,3 @@
     </section>
   </main>
 {% endblock %}
-
-{% block scripts %}
-<script src="{% static 'client/reacts/main.jsx' %}"></script>
-{% endblock %}
-

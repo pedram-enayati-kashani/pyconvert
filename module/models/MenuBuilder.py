@@ -6,7 +6,7 @@ class Menu(models.Model):
     name = models.CharField(max_length=60, default="unique")
     status = models.CharField(max_length=10, default='active')
     link_updated_at = models.DateTimeField(default=timezone.now, db_index=True)
-    lang = models.CharField(max_length=2, default='fa', db_index=True,null=True, blank=True)
+    lang = models.CharField(max_length=2, default='fa', db_index=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -39,7 +39,7 @@ class Menu_Links(models.Model):
     order = models.PositiveIntegerField(default=1, verbose_name="ترتیب نمایش")
     parent = models.ForeignKey('self', on_delete=models.SET_NULL, related_name="children", null=True, blank=True,verbose_name="فرزند لینک")
     rel = models.CharField(max_length=100, default='')
-    lang = models.CharField(max_length=2, default='fa', db_index=True, null=True, blank=True)
+    lang = models.CharField(max_length=2, default='fa', db_index=True, blank=True)
     target_blank = models.BooleanField(default=False, verbose_name="باز شدن در تب جدید")
     status = models.CharField(max_length=10,db_index=True, choices=STATUS_CHOICES, default='active')
     Menu = models.ForeignKey(Menu, on_delete=models.CASCADE,related_name='menu_links')

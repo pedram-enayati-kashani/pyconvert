@@ -56,6 +56,21 @@
                 <small>{{ form.description_seo.help_text }}</small>
             </div>
             <div class="form-group-display">
+                <label for="{{ form.alternate_names.id_for_label }}">
+                    {{ form.alternate_names.label }}
+                    {% if form.alternate_names.field.required %}
+                        <span class="text-danger">*</span>
+                    {% endif %}
+                </label>
+                {{ form.alternate_names }}
+                {% if form.alternate_names.errors %}
+                    <small class="text-danger">
+                        {{ form.alternate_names.errors.0 }}
+                    </small>
+                {% endif %}
+                <small>{{ form.alternate_names.help_text }}</small>
+            </div>
+            <div class="form-group-display">
                 <label for="{{ form.logo.id_for_label }}">
                     {{ form.logo.label }}
                     {% if form.logo.field.required %}

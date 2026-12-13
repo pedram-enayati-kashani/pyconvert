@@ -3,6 +3,7 @@
 
 {% block meta %}
     <title>{% translate "Update media" %}</title>
+{{ form.media }}
 {% endblock %}
 
 {% block content %}
@@ -56,8 +57,36 @@
                     </small>
                 {% endif %}
             </div>
-                <button class="btn btn-success">{% translate "Update" %}</button>
-                <a href="{% url 'Admin_panel:media' %}" class="btn btn-danger">{% translate "Cancel" %}</a>
+                       <div class="form-group-display">
+                <label for="{{ form.meta_title.id_for_label }}">
+                    {{ form.meta_title.label }}
+                    {% if form.meta_title.field.required %}
+                        <span class="text-danger">*</span>
+                    {% endif %}
+                </label>
+                {{ form.meta_title }}
+                {% if form.meta_title.errors %}
+                    <small class="text-danger">
+                        {{ form.meta_title.errors.0 }}
+                    </small>
+                {% endif %}
+            </div>
+            <div class="form-group-display">
+                <label for="{{ form.meta_alt.id_for_label }}">
+                    {{ form.meta_alt.label }}
+                    {% if form.meta_alt.field.required %}
+                        <span class="text-danger">*</span>
+                    {% endif %}
+                </label>
+                {{ form.meta_alt }}
+                {% if form.meta_alt.errors %}
+                    <small class="text-danger">
+                        {{ form.meta_alt.errors.0 }}
+                    </small>
+                {% endif %}
+            </div>
+            <button class="btn btn-success">{% translate "Update" %}</button>
+            <a href="{% url 'Admin_panel:media' %}" class="btn btn-danger">{% translate "Cancel" %}</a>
             </form>
         </div>
 {% endblock %}

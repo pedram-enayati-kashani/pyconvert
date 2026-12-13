@@ -46,7 +46,7 @@ class Index(AdminRequiredMixin, ListView):
                 module.detail_url = reverse('Admin_panel:real-estate')
             elif module.name == "media":
                 module.title = _("Media")
-                module.detail_url = reverse('Admin_panel:menu')
+                module.detail_url = reverse('Admin_panel:media')
 
         if 'paginator' in context and 'page_obj' in context:
              context['visible_page_numbers'] = get_visible_page_numbers(

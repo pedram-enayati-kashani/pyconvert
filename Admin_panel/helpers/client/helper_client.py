@@ -15,7 +15,7 @@ def get_site_info_value(key):
     if not isinstance(site_info, dict):
         obj = SiteInfo.objects.filter().only(
             "title","title_seo", "logo", "description_seo","favicon","favicon_16","favicon_32","apple_touch_icon",
-            "android_192","android_512","favicon_ico","robotsText","headMeta","footerScript"
+            "android_192","android_512","favicon_ico","robotsText","headMeta","footerScript",'alternate_names'
         ).first()
 
         site_info = {}
@@ -35,6 +35,7 @@ def get_site_info_value(key):
                 "robotsText": obj.robotsText,
                 "headMeta": obj.headMeta,
                 "footerScript": obj.footerScript,
+                'alternate_names': obj.alternate_names,
             }
 
         cache.set("site_info", site_info, 14400)

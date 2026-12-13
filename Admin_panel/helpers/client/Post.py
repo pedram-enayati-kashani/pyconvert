@@ -1,6 +1,9 @@
 import re
-from django.db.models import Prefetch
+from django.db.models import Prefetch, Q
+from django.utils import timezone
 from django.core.cache import cache
+from django.utils import timezone
+from sorl.thumbnail import get_thumbnail
 from App_panel.models.PostModel import Post
 from App_panel.models.CommentsModel import Comments
 from django.utils.safestring import mark_safe
@@ -48,14 +51,18 @@ def get_post_details_with_relations(slug):
     if post is not None:
         return post
 
+    published_filter = Q(published_at__isnull=True) | Q(published_at__lte=timezone.now())
+
     try:
         post = (
             Post.objects
+            .filter(published_filter)
             .select_related("section", "user")
             .prefetch_related(
                 "categories",
                 "tags",
                 "gallery_items",
+                "faqs",
                 Prefetch("comments", queryset=get_approved_comments_qs()),
             )
             .get(status="published", slug=slug)
@@ -67,8 +74,6 @@ def get_post_details_with_relations(slug):
         return None
 
 
-from django.core.cache import cache
-
 def get_related_posts(slug):
     """
     Fetch related posts based on the first category of the current post.
@@ -79,9 +84,12 @@ def get_related_posts(slug):
     if related_posts is not None:
         return related_posts
 
+    published_filter = Q(published_at__isnull=True) | Q(published_at__lte=timezone.now())
+
     try:
         current_post = (
             Post.objects
+            .filter(published_filter)  # ✅ اضافه شد
             .prefetch_related("categories")
             .only("id", "slug", "status")
             .get(slug=slug, status="published")
@@ -93,6 +101,7 @@ def get_related_posts(slug):
 
         related_posts = list(
             Post.objects
+            .filter(published_filter)  # ✅ اضافه شد
             .filter(categories=first_category, status="published")
             .exclude(pk=current_post.pk)
             .only("id", "title", "slug", "image", "summery", "created_at", "watermark")
@@ -111,40 +120,55 @@ def _invalidate_related_posts_cache_for_post(post_slug):
     cache.delete(f"post_related:{getLang()}:{post_slug}")
     # print(f"Invalidated post_related cache for slug: {post_slug}") # برای دیباگ
 
+
 def _invalidate_related_posts_cache_for_section(section_id):
     """
     Clear post_related cache for all posts in a section.
     """
+    published_filter = Q(published_at__isnull=True) | Q(published_at__lte=timezone.now())
+
     try:
-        posts_in_section = Post.objects.filter(section_id=section_id, status="published").only("slug").order_by("id")
+        posts_in_section = (
+            Post.objects
+            .filter(published_filter)  # ✅ اضافه شد
+            .filter(section_id=section_id, status="published")
+            .only("slug").order_by("id")
+        )
         for post in posts_in_section:
             _invalidate_related_posts_cache_for_post(post.slug)
     except Exception as e:
         # print(f"Error invalidating related posts cache for section {section_id}: {e}")
         pass
 
+
 def _invalidate_related_posts_cache_for_user(user_id):
     """
     Clear post_related cache for all posts belonging to a user.
     """
+    published_filter = Q(published_at__isnull=True) | Q(published_at__lte=timezone.now())
+
     try:
-        user_posts = Post.objects.filter(user_id=user_id, status="published").only("slug").order_by("id")
+        user_posts = (
+            Post.objects
+            .filter(published_filter)  # ✅ اضافه شد
+            .filter(user_id=user_id, status="published")
+            .only("slug").order_by("id")
+        )
         for post in user_posts:
             _invalidate_related_posts_cache_for_post(post.slug)
     except Exception as e:
         # print(f"Error invalidating related posts cache for user {user_id}: {e}")
         pass
 
+
 # Shortcode pattern: [VID-...] , [SND-...] , [IMG-...]
 SHORTCODE_PATTERN = re.compile(
     r'\[(?P<prefix>VID|SND|IMG)-(?P<hex_key>[A-Fa-f0-9]+)\]'
 )
 
+
 def process_media_shortcodes(text_content):
-    """
-    Extract all media keys from the text, fetch them from the database,
-    and replace each one with the appropriate tag (video/audio/image).
-    """
+    # ... (بدون تغییر) ...
     if not text_content:
         return text_content
 
@@ -157,7 +181,7 @@ def process_media_shortcodes(text_content):
         for m in matches
     }
 
-    media_items = Media.objects.filter(media_key__in=db_keys)
+    media_items = Media.objects.filter(media_key__in=db_keys, status="active")
     media_map = {item.media_key.upper(): item for item in media_items}
 
     def replace(match):
@@ -169,7 +193,8 @@ def process_media_shortcodes(text_content):
             return match.group(0)
 
         url = media.media.url
-        title = media.title or ''
+        title = media.meta_title or ''
+        alt = media.meta_alt or ''
 
         if prefix == 'VID':
             mime_type = media.video_mime_type or 'video/mp4'
@@ -194,9 +219,16 @@ def process_media_shortcodes(text_content):
             )
 
         if prefix == 'IMG':
+            options = {
+                "format": "WEBP",
+                "quality": 95,
+                "crop": "center",
+                'watermark': True,
+            }
+            im = get_thumbnail(media.media, "945x630", **options)
             return (
                 f'<div class="image-wrapper">'
-                f'<img src="{url}" alt="{title}" loading="lazy" style="max-width:100%;">'
+                f'<img src="{im.url}" alt="{alt}" title="{title}" loading="lazy" style="max-width:100%;">'
                 f'</div>'
             )
 

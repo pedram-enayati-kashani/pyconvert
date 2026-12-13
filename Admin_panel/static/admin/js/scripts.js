@@ -25,6 +25,8 @@ jQuery(document).ready(function($){
     initAudioPlayers();
 
     mediaKeyCopy();
+
+    FAQ();
 });
 
 function changeTypeInput(iconActive,iconInactive,containerIcon,element){
@@ -702,4 +704,26 @@ function showMediaCopyMessage(type, message) {
     window.mediaCopyMessageTimer = setTimeout(function () {
         $selectedAlert.addClass("d-none");
     }, 3000);
+}
+
+function FAQ() {
+    $('#add-faq').click(function(e) {
+        e.preventDefault();
+
+        var totalForms = $('#id_faqs-TOTAL_FORMS');
+        var currentFormCount = parseInt(totalForms.val());
+        var maxForms = parseInt($('#id_faqs-MAX_NUM_FORMS').val());
+
+        if (maxForms && currentFormCount >= maxForms) {
+            alert("شما نمی‌توانید بیش از " + maxForms + " سوال اضافه کنید.");
+            return;
+        }
+
+        // ✅ خواندن از الگوی مخفیِ مخصوص FAQ
+        var template = $('#empty-form-faq').html();
+
+        template = template.replace(/__prefix__/g, currentFormCount);
+        $('#faq-wrapper').append(template);
+        totalForms.val(currentFormCount + 1);
+    });
 }

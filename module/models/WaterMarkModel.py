@@ -4,11 +4,6 @@ class WaterMark(models.Model):
     def upload_water_mark(instance, filename):
         return f'water_mark/{filename}'
 
-    LANG_CHOICES = (
-        ('fa', 'قارسی'),
-        ('en', 'انگلیسی'),
-    )
-
     POSITION_CHOICES = [
         ('top-left', 'بالا چپ'),
         ('top-center', 'بالا وسط'),
@@ -35,7 +30,7 @@ class WaterMark(models.Model):
     opacity = models.PositiveIntegerField(default=70,help_text='عدد بین 0 تا 100')
     padding = models.PositiveIntegerField(default=10,help_text='فاصله از لبه‌ها')
     version = models.PositiveIntegerField(default=1)
-    lang = models.CharField(max_length=2, choices=LANG_CHOICES, default='fa', db_index=True,null=True, blank=True)
+    lang = models.CharField(max_length=2, default='fa', db_index=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

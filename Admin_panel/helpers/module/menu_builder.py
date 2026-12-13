@@ -34,6 +34,8 @@ def build_url_from_target(target):
                 "home": "Client:home",
                 "about": "Client:about",
                 "contact": "Client:contact",
+                "rent": "Client:rent",
+                "sell-buy": "Client:sell-buy",
             }
             if obj.slug in special_pages:
                 return reverse(special_pages[obj.slug])

@@ -16,6 +16,28 @@ class MediaForm(forms.ModelForm):
         widget=forms.TextInput(attrs={'class': 'form-control'}),
     )
 
+    meta_title = forms.CharField(
+        label=_('image title'),
+        max_length=60,
+        required=False,
+        error_messages={
+            'required': _("Title is required."),
+            'max_length': _("Title cannot be more than %(limit_value)d characters."),
+        },
+        widget=forms.TextInput(attrs={'class': 'form-control'}),
+    )
+
+    meta_alt = forms.CharField(
+        label=_('image alt'),
+        max_length=60,
+        required=False,
+        error_messages={
+            'required': _("Title is required."),
+            'max_length': _("Title cannot be more than %(limit_value)d characters."),
+        },
+        widget=forms.TextInput(attrs={'class': 'form-control'}),
+    )
+
     media = forms.FileField(
         label=_('Media file (Image, Video or Audio)'),
         error_messages={
@@ -45,6 +67,8 @@ class MediaForm(forms.ModelForm):
             'title',
             'media',
             'status',
+            'meta_title',
+            'meta_alt',
         ]
 
     def __init__(self, *args, request=None, **kwargs):

@@ -5,7 +5,7 @@ class RedirectRule(models.Model):
     new_url = models.CharField(max_length=255)
     is_permanent = models.BooleanField(default=True)
     status = models.CharField(max_length=10, default='inactive')
-    lang = models.CharField(max_length=2, default='fa', db_index=True,null=True, blank=True)
+    lang = models.CharField(max_length=2, default='fa', db_index=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

@@ -20,10 +20,11 @@ class SiteInfo(models.Model):
     favicon_ico = models.FileField(upload_to=upload_image_Logo_icon, blank=True, null=True)
     status = models.CharField(max_length=10, default='active', verbose_name="فعال / غیرفعال")
     headMeta = models.TextField(verbose_name="متا های درون هد",null=True,blank=True)
-    lang = models.CharField(max_length=2, default='fa', db_index=True,null=True, blank=True)
+    lang = models.CharField(max_length=2, default='fa', db_index=True, blank=True)
     footerScript = models.TextField(verbose_name="اسکریپت های درون فوتر",null=True,blank=True)
     robotsText = models.TextField(verbose_name="محتوای robots.txt",null=True,blank=True)
     maintenance = models.CharField(max_length=10, default='inactive', verbose_name="فعال / غیرفعال")
+    alternate_names = models.JSONField(default=list, blank=True, verbose_name="نام‌های جایگزین")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

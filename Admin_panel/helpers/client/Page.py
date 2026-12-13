@@ -3,6 +3,8 @@ from django.core.cache import cache
 from App_panel.models import Post
 from App_panel.models.PageModel import Page
 from Admin_panel.helpers.lang import getLang
+from django.db.models import Prefetch, Q
+from django.utils import timezone
 
 
 def getPage(slug):
@@ -35,7 +37,8 @@ def getPostPage(slug, limit=None):
         status="active",
         lang=getLang(),
     )
-    post_queryset = Post.objects.filter(status="published", pages=page).only(
+    published_filter = Q(published_at__isnull=True) | Q(published_at__lte=timezone.now())
+    post_queryset = Post.objects.filter(published_filter).filter(status="published", pages=page).only(
         "id", "slug", "title", "body", "title_search", "summery_search", "image","watermark"
     ).order_by("-created_at")
 

@@ -31,7 +31,7 @@ class Users(AbstractUser):
     description = models.TextField(verbose_name="توضیحات",null=True,blank=True)
     description_seo = models.TextField(verbose_name="توضیحات",null=True,blank=True)
     summery = models.TextField(max_length=200,null=True,blank=True)
-    lang = models.CharField(max_length=2, default='fa', db_index=True, null=True, blank=True)
+    lang = models.CharField(max_length=2, default='fa', db_index=True, blank=True)
     is_deleted = models.BooleanField(default=False, verbose_name="حذف شده / نشده")
     created_by = models.ForeignKey("self", on_delete=models.SET_NULL,null=True,blank=True,related_name="created_users",verbose_name="ایجاد شده توسط")
     created_at = models.DateTimeField(auto_now_add=True,null=True)

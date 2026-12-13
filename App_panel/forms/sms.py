@@ -17,7 +17,7 @@ class SmsSettingsForm(forms.ModelForm):
         error_messages={
             'required': 'کلمه عبور اجباری می‌باشد',
         },
-        widget=forms.PasswordInput(attrs={'class': 'form-control'}),
+        widget=forms.TextInput(attrs={'class': 'form-control'}),
     )
 
     body_id = forms.CharField(

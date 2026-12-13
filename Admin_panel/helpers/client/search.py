@@ -12,15 +12,17 @@ def get_result_query(query):
     cached_data = cache.get(cache_key)
     if cached_data is not None:
         return cached_data
-
-    results = Post.objects.filter(
+    published_filter = Q(published_at__isnull=True) | Q(published_at__lte=timezone.now())
+    results = (Post.objects.filter(
         Q(title__icontains=query) |
         Q(body__icontains=query) |
         Q(summery__icontains=query) |
         Q(tags__title__icontains=query) |
         Q(categories__title__icontains=query) |
         Q(section__title__icontains=query)
-    ).filter(status="published").distinct().order_by("-updated_at")
+    )
+   .filter(published_filter)
+   .filter(status="published").distinct().order_by("-updated_at"))
     results_list = list(results)
     cache.set(cache_key, results_list, 900)
 

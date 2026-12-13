@@ -4,6 +4,7 @@ from PIL import Image
 from App_panel.models.SiteInfoModel import SiteInfo
 from django.core.exceptions import ValidationError
 from django.contrib.sites.models import Site
+from django.utils import translation
 
 class SiteInfoForm(forms.ModelForm):
 

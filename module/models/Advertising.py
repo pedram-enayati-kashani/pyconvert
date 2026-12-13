@@ -7,7 +7,7 @@ class AdvText(models.Model):
     url = models.URLField(verbose_name="آدرس",default='address')
     address_list = models.CharField(max_length=50, verbose_name="لیست آدرس", null=True, blank=True)
     click_count = models.IntegerField(verbose_name="تعداد کلیک", default=0,null=True, blank=True)
-    lang = models.CharField(max_length=2, default='fa', db_index=True,null=True, blank=True)
+    lang = models.CharField(max_length=2, default='fa', db_index=True, blank=True)
     rel = models.CharField(max_length=100, default='')
     target_blank = models.BooleanField(default=False, verbose_name="باز شدن در تب جدید")
     status = models.CharField(max_length=10, default='active')

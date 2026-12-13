@@ -214,6 +214,21 @@
                 {% endif %}
                 <small>{{ form.slug.help_text }}</small>
             </div>
+            <div class="form-group-display">
+                <label for="{{ form.published_at.id_for_label }}">
+                    {{ form.published_at.label }}
+                    {% if form.published_at.field.required %}
+                        <span class="text-danger">*</span>
+                    {% endif %}
+                </label>
+                {{ form.published_at }}
+                {% if form.published_at.errors %}
+                    <small class="text-danger">
+                        {{ form.published_at.errors.0 }}
+                    </small>
+                {% endif %}
+                <small>{{ form.published_at.help_text }}</small>
+            </div>
             {{ gallery_formset.management_form }}
             <div class="form-group-display">
                 <div id="gallery-wrapper">
@@ -285,8 +300,64 @@
                     </div>
                 </div>
             </div>
+             <div>
+                {{ faq_formset.management_form }}
 
+                <div id="faq-wrapper">
+                    {% for f_form in faq_formset %}
+                        <div class="faq-row card p-3 mb-2">
+                            {{ f_form.id }}
+                            <div class="d-flex flex-column gap-2">
+                                <div class="col-md-5">
+                                    <label for="{{ f_form.question.id_for_label }}">{{ f_form.question.label }}</label>
+                                    {{ f_form.question }}
+                                    {% if f_form.question.errors %}
+                                        <small class="text-danger">{{ f_form.question.errors.0 }}</small>
+                                    {% endif %}
+                                </div>
+                                <div class="col-md-5">
+                                    <label for="{{ f_form.answer.id_for_label }}">{{ f_form.answer.label }}</label>
+                                    {{ f_form.answer }}
+                                    {% if f_form.answer.errors %}
+                                        <small class="text-danger">{{ f_form.answer.errors.0 }}</small>
+                                    {% endif %}
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="mt-2">
+                                        <span class="d-block text-danger">{% translate "Delete" %}</span>
+                                        {{ f_form.DELETE }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+                 <div id="empty-form-faq" style="display: none;">
+                    <div class="faq-row card p-3 mb-2">
+                        {{ faq_formset.empty_form.id }}
+                        <div class="d-flex flex-column gap-2">
+                            <div class="col-md-5">
+                                <label for="{{ faq_formset.empty_form.question.id_for_label }}">{{ faq_formset.empty_form.question.label }}</label>
+                                {{ faq_formset.empty_form.question }}
+                            </div>
+                            <div class="col-md-5">
+                                <label for="{{ faq_formset.empty_form.answer.id_for_label }}">{{ faq_formset.empty_form.answer.label }}</label>
+                                {{ faq_formset.empty_form.answer }}
+                            </div>
+                            <div class="col-md-2">
+                                <div class="mt-2">
+                                    <span class="d-block text-danger">{% translate "Delete" %}</span>
+                                    {{ faq_formset.empty_form.DELETE }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
+                <button type="button" id="add-faq" class="btn btn-primary mt-2 mb-4">
+                    {% translate "Add New FAQ" %}
+                </button>
+            </div>
             {% if available_forms %}
                 <div class="form-group-display mt-4">
                     <label>{% translate "Select your form" %}</label>

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-12 17:36+0330\n"
+"POT-Creation-Date: 2026-12-07 18:14+0330\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,7 +30,7 @@ msgstr "رمز عبور"
 msgid "Remember Me"
 msgstr "مرا به خاطر بسپار"
 
-#: Admin_panel/forms/Category.py:15 Admin_panel/forms/Filter.py:20
+#: Admin_panel/forms/Category.py:15 Admin_panel/forms/Filter.py:21
 #: Admin_panel/forms/Module/Advertising.py:13
 #: Admin_panel/forms/Module/Advertising.py:143
 #: Admin_panel/forms/Module/FormBuilder.py:13
@@ -38,7 +38,7 @@ msgstr "مرا به خاطر بسپار"
 #: Admin_panel/forms/Module/MenuBuilder.py:82
 #: Admin_panel/forms/Module/media.py:10
 #: Admin_panel/forms/Module/socialMedia.py:9 Admin_panel/forms/Page.py:13
-#: Admin_panel/forms/Post.py:19 Admin_panel/forms/Sections.py:22
+#: Admin_panel/forms/Post.py:22 Admin_panel/forms/Sections.py:22
 #: Admin_panel/forms/SiteInfo.py:9 Admin_panel/forms/Tags.py:13
 #: Admin_panel/templates/admin_panel/categories/index.html:43
 #: Admin_panel/templates/admin_panel/contact/index.html:43
@@ -53,7 +53,7 @@ msgstr "مرا به خاطر بسپار"
 #: Admin_panel/templates/admin_panel/module/menu_builder/link/index.html:33
 #: Admin_panel/templates/admin_panel/module/socialMedia/index.html:45
 #: Admin_panel/templates/admin_panel/page/index.html:45
-#: Admin_panel/templates/admin_panel/posts/index.html:46
+#: Admin_panel/templates/admin_panel/posts/index.html:50
 #: Admin_panel/templates/admin_panel/posts/show.html:29
 #: Admin_panel/templates/admin_panel/sections/index.html:46
 #: Admin_panel/templates/admin_panel/setting/index.html:16
@@ -66,9 +66,10 @@ msgstr "عنوان"
 #: Admin_panel/forms/Module/FormBuilder.py:16
 #: Admin_panel/forms/Module/MenuBuilder.py:19
 #: Admin_panel/forms/Module/MenuBuilder.py:85
-#: Admin_panel/forms/Module/media.py:13
+#: Admin_panel/forms/Module/media.py:13 Admin_panel/forms/Module/media.py:23
+#: Admin_panel/forms/Module/media.py:33
 #: Admin_panel/forms/Module/socialMedia.py:12 Admin_panel/forms/Page.py:16
-#: Admin_panel/forms/Post.py:22 Admin_panel/forms/Sections.py:25
+#: Admin_panel/forms/Post.py:25 Admin_panel/forms/Sections.py:25
 #: Admin_panel/forms/SiteInfo.py:12 Admin_panel/forms/Tags.py:16
 msgid "Title is required."
 msgstr "عنوان اجباری می باشد"
@@ -78,16 +79,17 @@ msgstr "عنوان اجباری می باشد"
 #: Admin_panel/forms/Module/FormBuilder.py:17
 #: Admin_panel/forms/Module/MenuBuilder.py:20
 #: Admin_panel/forms/Module/MenuBuilder.py:86
-#: Admin_panel/forms/Module/media.py:14
+#: Admin_panel/forms/Module/media.py:14 Admin_panel/forms/Module/media.py:24
+#: Admin_panel/forms/Module/media.py:34
 #: Admin_panel/forms/Module/socialMedia.py:13 Admin_panel/forms/Page.py:17
-#: Admin_panel/forms/Post.py:23 Admin_panel/forms/Sections.py:26
+#: Admin_panel/forms/Post.py:26 Admin_panel/forms/Sections.py:26
 #: Admin_panel/forms/SiteInfo.py:13 Admin_panel/forms/Tags.py:17
 #, python-format
 msgid "Title cannot be more than %(limit_value)d characters."
 msgstr "عنوان نباید بیشتر از %(limit_value)d کاراکتر باشد"
 
 #: Admin_panel/forms/Category.py:25 Admin_panel/forms/Page.py:23
-#: Admin_panel/forms/Post.py:29 Admin_panel/forms/Sections.py:32
+#: Admin_panel/forms/Post.py:32 Admin_panel/forms/Sections.py:32
 #: Admin_panel/forms/SiteInfo.py:20 Admin_panel/forms/Tags.py:23
 #: Admin_panel/templates/admin_panel/posts/show.html:30
 #: Admin_panel/templates/admin_panel/setting/index.html:20
@@ -95,21 +97,21 @@ msgid "Meta title"
 msgstr "عنوان متا"
 
 #: Admin_panel/forms/Category.py:29 Admin_panel/forms/Page.py:27
-#: Admin_panel/forms/Post.py:33 Admin_panel/forms/Sections.py:36
+#: Admin_panel/forms/Post.py:36 Admin_panel/forms/Sections.py:36
 #: Admin_panel/forms/SiteInfo.py:24 Admin_panel/forms/Tags.py:27
 #, python-format
 msgid "Meta title cannot be more than %(limit_value)d characters."
 msgstr "عنوان گوگل نباید بیشتر از %(limit_value)d کاراکتر باشد"
 
 #: Admin_panel/forms/Category.py:35 Admin_panel/forms/Page.py:33
-#: Admin_panel/forms/Post.py:66 Admin_panel/forms/Profile.py:52
+#: Admin_panel/forms/Post.py:69 Admin_panel/forms/Profile.py:52
 #: Admin_panel/forms/Sections.py:42 Admin_panel/forms/Tags.py:33
 #: Admin_panel/templates/admin_panel/posts/show.html:34
 msgid "Description"
 msgstr "توضیحات"
 
-#: Admin_panel/forms/Category.py:41 Admin_panel/forms/Page.py:38
-#: Admin_panel/forms/Post.py:53 Admin_panel/forms/Profile.py:39
+#: Admin_panel/forms/Category.py:41 Admin_panel/forms/Page.py:39
+#: Admin_panel/forms/Post.py:56 Admin_panel/forms/Profile.py:39
 #: Admin_panel/forms/Sections.py:48 Admin_panel/forms/SiteInfo.py:31
 #: Admin_panel/forms/Tags.py:39
 #: Admin_panel/templates/admin_panel/posts/show.html:32
@@ -117,8 +119,8 @@ msgstr "توضیحات"
 msgid "Meta description"
 msgstr "توضیحات متا"
 
-#: Admin_panel/forms/Category.py:45 Admin_panel/forms/Page.py:42
-#: Admin_panel/forms/Post.py:57 Admin_panel/forms/Profile.py:43
+#: Admin_panel/forms/Category.py:45 Admin_panel/forms/Page.py:43
+#: Admin_panel/forms/Post.py:60 Admin_panel/forms/Profile.py:43
 #: Admin_panel/forms/Sections.py:52 Admin_panel/forms/SiteInfo.py:35
 #: Admin_panel/forms/Tags.py:43
 #, python-format
@@ -127,8 +129,8 @@ msgstr "توضیحات گوگل نباید بیشتر از %(limit_value)d کا�
 
 #: Admin_panel/forms/Category.py:54 Admin_panel/forms/Contact.py:21
 #: Admin_panel/forms/Module/Advertising.py:163
-#: Admin_panel/forms/Module/watermark.py:11 Admin_panel/forms/Page.py:51
-#: Admin_panel/forms/Post.py:120 Admin_panel/forms/Sections.py:61
+#: Admin_panel/forms/Module/watermark.py:11 Admin_panel/forms/Page.py:52
+#: Admin_panel/forms/Post.py:123 Admin_panel/forms/Sections.py:61
 #: Admin_panel/forms/Tags.py:52
 msgid "Image"
 msgstr "عکس/تصویر"
@@ -137,57 +139,56 @@ msgstr "عکس/تصویر"
 msgid "Parent category"
 msgstr "والد دسته بندی"
 
-#: Admin_panel/forms/Category.py:68 Admin_panel/forms/Filter.py:7
+#: Admin_panel/forms/Category.py:68 Admin_panel/forms/Filter.py:8
 #: Admin_panel/forms/FilterActive.py:7 Admin_panel/forms/FilterComment.py:7
-#: Admin_panel/forms/Post.py:137 Admin_panel/forms/Sections.py:79
-#: Admin_panel/forms/Tags.py:59
+#: Admin_panel/forms/Post.py:140 Admin_panel/forms/Tags.py:59
 msgid "All"
 msgstr "همه"
 
 #: Admin_panel/forms/Category.py:69 Admin_panel/forms/Category.py:116
-#: Admin_panel/forms/Filter.py:8 Admin_panel/forms/Post.py:138
-#: Admin_panel/forms/Post.py:208 Admin_panel/forms/Tags.py:60
+#: Admin_panel/forms/Filter.py:9 Admin_panel/forms/Post.py:141
+#: Admin_panel/forms/Post.py:247 Admin_panel/forms/Tags.py:60
 #: Admin_panel/forms/Tags.py:106
 #: Admin_panel/templates/admin_panel/categories/index.html:53
-#: Admin_panel/templates/admin_panel/posts/index.html:60
+#: Admin_panel/templates/admin_panel/posts/index.html:64
 #: Admin_panel/templates/admin_panel/tags/index.html:54
 msgid "Draft"
 msgstr "پیش نویس"
 
 #: Admin_panel/forms/Category.py:70 Admin_panel/forms/Category.py:117
-#: Admin_panel/forms/Filter.py:9 Admin_panel/forms/FilterComment.py:10
-#: Admin_panel/forms/Post.py:139 Admin_panel/forms/Post.py:209
+#: Admin_panel/forms/Filter.py:10 Admin_panel/forms/FilterComment.py:10
+#: Admin_panel/forms/Post.py:142 Admin_panel/forms/Post.py:248
 #: Admin_panel/forms/Tags.py:61 Admin_panel/forms/Tags.py:107
 #: Admin_panel/templates/admin_panel/categories/index.html:55
 #: Admin_panel/templates/admin_panel/comments/index.html:59
 #: Admin_panel/templates/admin_panel/comments/show.html:66
 #: Admin_panel/templates/admin_panel/contact/index.html:55
 #: Admin_panel/templates/admin_panel/contact/show.html:44
-#: Admin_panel/templates/admin_panel/posts/index.html:62
+#: Admin_panel/templates/admin_panel/posts/index.html:66
 #: Admin_panel/templates/admin_panel/tags/index.html:56
 msgid "Pending"
 msgstr "در انتظار تایید"
 
-#: Admin_panel/forms/Category.py:71 Admin_panel/forms/Filter.py:10
-#: Admin_panel/forms/Post.py:140 Admin_panel/forms/Tags.py:62
+#: Admin_panel/forms/Category.py:71 Admin_panel/forms/Filter.py:11
+#: Admin_panel/forms/Post.py:143 Admin_panel/forms/Tags.py:62
 #: Admin_panel/templates/admin_panel/categories/index.html:57
-#: Admin_panel/templates/admin_panel/posts/index.html:64
+#: Admin_panel/templates/admin_panel/posts/index.html:68
 #: Admin_panel/templates/admin_panel/tags/index.html:58
 msgid "Published"
 msgstr "منتشر شد"
 
-#: Admin_panel/forms/Category.py:72 Admin_panel/forms/Filter.py:11
-#: Admin_panel/forms/FilterComment.py:9 Admin_panel/forms/Post.py:141
+#: Admin_panel/forms/Category.py:72 Admin_panel/forms/Filter.py:12
+#: Admin_panel/forms/FilterComment.py:9 Admin_panel/forms/Post.py:144
 #: Admin_panel/forms/Tags.py:63
 #: Admin_panel/templates/admin_panel/categories/index.html:59
 #: Admin_panel/templates/admin_panel/comments/index.html:61
 #: Admin_panel/templates/admin_panel/comments/show.html:68
-#: Admin_panel/templates/admin_panel/posts/index.html:66
+#: Admin_panel/templates/admin_panel/posts/index.html:70
 #: Admin_panel/templates/admin_panel/tags/index.html:60
 msgid "Rejected"
 msgstr "رد شد"
 
-#: Admin_panel/forms/Category.py:76 Admin_panel/forms/Filter.py:13
+#: Admin_panel/forms/Category.py:76 Admin_panel/forms/Filter.py:14
 #: Admin_panel/forms/FilterActive.py:11 Admin_panel/forms/FilterComment.py:14
 #: Admin_panel/forms/Module/Advertising.py:76
 #: Admin_panel/forms/Module/Advertising.py:212
@@ -195,11 +196,11 @@ msgstr "رد شد"
 #: Admin_panel/forms/Module/FormBuilder.py:124
 #: Admin_panel/forms/Module/MenuBuilder.py:49
 #: Admin_panel/forms/Module/MenuBuilder.py:158
-#: Admin_panel/forms/Module/media.py:38
+#: Admin_panel/forms/Module/media.py:58
 #: Admin_panel/forms/Module/redirectRule.py:13
 #: Admin_panel/forms/Module/socialMedia.py:76
-#: Admin_panel/forms/Module/watermark.py:22 Admin_panel/forms/Page.py:63
-#: Admin_panel/forms/Post.py:145 Admin_panel/forms/Sections.py:100
+#: Admin_panel/forms/Module/watermark.py:22 Admin_panel/forms/Page.py:64
+#: Admin_panel/forms/Post.py:148 Admin_panel/forms/Sections.py:100
 #: Admin_panel/forms/Tags.py:67
 #: Admin_panel/templates/admin_panel/categories/index.html:44
 #: Admin_panel/templates/admin_panel/comments/index.html:45
@@ -215,27 +216,27 @@ msgstr "رد شد"
 #: Admin_panel/templates/admin_panel/module/menu_builder/link/index.html:37
 #: Admin_panel/templates/admin_panel/module/redirect/index.html:46
 #: Admin_panel/templates/admin_panel/module/socialMedia/index.html:46
-#: Admin_panel/templates/admin_panel/posts/index.html:48
+#: Admin_panel/templates/admin_panel/posts/index.html:52
 #: Admin_panel/templates/admin_panel/sections/index.html:48
 #: Admin_panel/templates/admin_panel/tags/index.html:45
 msgid "Status"
 msgstr "وضعیت"
 
-#: Admin_panel/forms/Category.py:83 Admin_panel/forms/Page.py:70
-#: Admin_panel/forms/Post.py:152 Admin_panel/forms/Sections.py:107
+#: Admin_panel/forms/Category.py:83 Admin_panel/forms/Page.py:71
+#: Admin_panel/forms/Post.py:155 Admin_panel/forms/Sections.py:107
 #: Admin_panel/forms/Tags.py:74
 msgid ""
 "Slug can only contain English and Persian letters, numbers, and hyphens."
 msgstr "اسلاگ فقط می‌تواند شامل حروف فارسی، انگلیسی، عدد و خط فاصله باشد."
 
-#: Admin_panel/forms/Category.py:89 Admin_panel/forms/Page.py:76
-#: Admin_panel/forms/Post.py:158 Admin_panel/forms/Sections.py:113
+#: Admin_panel/forms/Category.py:89 Admin_panel/forms/Page.py:77
+#: Admin_panel/forms/Post.py:161 Admin_panel/forms/Sections.py:113
 #: Admin_panel/forms/Tags.py:80
 msgid "Slug (URL)"
 msgstr "اسلاگ (URL)"
 
-#: Admin_panel/forms/Category.py:95 Admin_panel/forms/Page.py:82
-#: Admin_panel/forms/Post.py:164 Admin_panel/forms/Sections.py:119
+#: Admin_panel/forms/Category.py:95 Admin_panel/forms/Page.py:83
+#: Admin_panel/forms/Post.py:167 Admin_panel/forms/Sections.py:119
 #: Admin_panel/forms/Tags.py:86
 msgid ""
 "Auto-generated from title. If left empty, uses title value. Duplicates are "
@@ -244,8 +245,8 @@ msgstr ""
 "به طور خودکار از عنوان تولید می‌شود. اگر خالی بماند، از مقدار عنوان استفاده "
 "می‌کند. اسلاگ‌های تکراری با اضافه شدن عدد، منحصر به فرد می‌شوند"
 
-#: Admin_panel/forms/Category.py:143 Admin_panel/forms/Page.py:131
-#: Admin_panel/forms/Post.py:254 Admin_panel/forms/Sections.py:173
+#: Admin_panel/forms/Category.py:143 Admin_panel/forms/Page.py:132
+#: Admin_panel/forms/Post.py:293 Admin_panel/forms/Sections.py:173
 #: Admin_panel/forms/Tags.py:151
 msgid "This slug already exists for this language."
 msgstr "این اسلاگ در حاظر وجود دارد"
@@ -258,9 +259,25 @@ msgstr "پیام"
 msgid "Message is required."
 msgstr "پیام اجباری می باشد"
 
-#: Admin_panel/forms/Filter.py:24
+#: Admin_panel/forms/Filter.py:25
 msgid "Search in title..."
 msgstr "جستجو در عنوان ..."
+
+#: Admin_panel/forms/Filter.py:31 Admin_panel/forms/Module/Advertising.py:24
+#: Admin_panel/forms/Module/Advertising.py:154 Admin_panel/forms/Post.py:88
+#: Admin_panel/templates/admin_panel/posts/index.html:51
+msgid "Section"
+msgstr "بخش"
+
+#: Admin_panel/forms/Filter.py:32 Admin_panel/forms/Module/Advertising.py:25
+#: Admin_panel/forms/Module/Advertising.py:155 Admin_panel/forms/Post.py:89
+msgid "Select a section..."
+msgstr "انتخاب بخش..."
+
+#: Admin_panel/forms/Filter.py:34 Admin_panel/forms/Module/Advertising.py:27
+#: Admin_panel/forms/Module/Advertising.py:157 Admin_panel/forms/Post.py:91
+msgid "Section selection is required."
+msgstr "انتخاب بخش اجباری می باشد."
 
 #: Admin_panel/forms/FilterActive.py:8
 #: Admin_panel/forms/Module/Advertising.py:71
@@ -269,10 +286,10 @@ msgstr "جستجو در عنوان ..."
 #: Admin_panel/forms/Module/FormBuilder.py:119
 #: Admin_panel/forms/Module/MenuBuilder.py:44
 #: Admin_panel/forms/Module/MenuBuilder.py:153
-#: Admin_panel/forms/Module/media.py:34
+#: Admin_panel/forms/Module/media.py:54
 #: Admin_panel/forms/Module/redirectRule.py:8
 #: Admin_panel/forms/Module/socialMedia.py:71
-#: Admin_panel/forms/Module/watermark.py:24 Admin_panel/forms/Page.py:58
+#: Admin_panel/forms/Module/watermark.py:24 Admin_panel/forms/Page.py:59
 #: Admin_panel/forms/Sections.py:95
 #: Admin_panel/templates/admin_panel/module/Adv_image/index.html:57
 #: Admin_panel/templates/admin_panel/module/Adv_text/index.html:57
@@ -297,10 +314,10 @@ msgstr "فعال"
 #: Admin_panel/forms/Module/FormBuilder.py:120
 #: Admin_panel/forms/Module/MenuBuilder.py:45
 #: Admin_panel/forms/Module/MenuBuilder.py:154
-#: Admin_panel/forms/Module/media.py:35
+#: Admin_panel/forms/Module/media.py:55
 #: Admin_panel/forms/Module/redirectRule.py:9
 #: Admin_panel/forms/Module/socialMedia.py:72
-#: Admin_panel/forms/Module/watermark.py:25 Admin_panel/forms/Page.py:59
+#: Admin_panel/forms/Module/watermark.py:25 Admin_panel/forms/Page.py:60
 #: Admin_panel/forms/Sections.py:96
 #: Admin_panel/templates/admin_panel/module/Adv_image/index.html:60
 #: Admin_panel/templates/admin_panel/module/Adv_text/index.html:60
@@ -336,22 +353,6 @@ msgstr "مشاهده شده"
 #: Admin_panel/templates/admin_panel/contact/index.html:68
 msgid "Unseen"
 msgstr "مشاهده نشده"
-
-#: Admin_panel/forms/Module/Advertising.py:24
-#: Admin_panel/forms/Module/Advertising.py:154 Admin_panel/forms/Post.py:85
-#: Admin_panel/templates/admin_panel/posts/index.html:47
-msgid "Section"
-msgstr "بخش"
-
-#: Admin_panel/forms/Module/Advertising.py:25
-#: Admin_panel/forms/Module/Advertising.py:155 Admin_panel/forms/Post.py:86
-msgid "Select a section..."
-msgstr "انتخاب بخش..."
-
-#: Admin_panel/forms/Module/Advertising.py:27
-#: Admin_panel/forms/Module/Advertising.py:157 Admin_panel/forms/Post.py:88
-msgid "Section selection is required."
-msgstr "انتخاب بخش اجباری می باشد."
 
 #: Admin_panel/forms/Module/Advertising.py:33
 #: Admin_panel/forms/Module/Advertising.py:169
@@ -458,7 +459,7 @@ msgstr "نوشته - %(title)s"
 msgid "Section - %(title)s"
 msgstr "بخش - %(title)s"
 
-#: Admin_panel/forms/Module/FormBuilder.py:24
+#: Admin_panel/forms/Module/FormBuilder.py:24 Admin_panel/forms/Sections.py:79
 #: Admin_panel/templates/admin_panel/comments/index.html:43
 #: Admin_panel/templates/admin_panel/comments/show.html:51
 #: Admin_panel/templates/admin_panel/sections/index.html:58
@@ -468,7 +469,7 @@ msgstr "نوشته"
 #: Admin_panel/forms/Module/FormBuilder.py:25
 #: Admin_panel/templates/admin_layouts/sidebar.html:50
 #: Admin_panel/templates/admin_panel/contact/show.html:5
-#: Admin_panel/templates/admin_panel/dashboard.html:38
+#: Admin_panel/templates/admin_panel/dashboard.html:40
 msgid "Contact Us"
 msgstr "تماس باما"
 
@@ -645,18 +646,26 @@ msgid "Either enter a URL or select one from the site pages list."
 msgstr "یا آدرس را وارد کنید یا یکی از لیست صفحات سایت را انتخاب کنید."
 
 #: Admin_panel/forms/Module/media.py:20
+msgid "image title"
+msgstr "عنوان متا عکس"
+
+#: Admin_panel/forms/Module/media.py:30
+msgid "image alt"
+msgstr "متن جایگزین عکس"
+
+#: Admin_panel/forms/Module/media.py:40
 msgid "Media file (Image, Video or Audio)"
 msgstr "فایل رسانه (تصویر، ویدیو یا صوت)"
 
-#: Admin_panel/forms/Module/media.py:22
+#: Admin_panel/forms/Module/media.py:42
 msgid "Media file selection is required."
 msgstr "انتخاب فایل رسانه الزامی است"
 
-#: Admin_panel/forms/Module/media.py:82
+#: Admin_panel/forms/Module/media.py:104
 msgid "File format not allowed. Only image, video, or audio are allowed."
 msgstr "فرمت فایل مجاز نیست. فقط تصویر، ویدیو یا صوت مجاز است."
 
-#: Admin_panel/forms/Module/media.py:88
+#: Admin_panel/forms/Module/media.py:110
 msgid "File size cannot exceed 100 MB."
 msgstr "حجم فایل نمی‌تواند بیشتر از 100 مگابایت باشد"
 
@@ -687,10 +696,8 @@ msgid "Icon"
 msgstr "آیکون"
 
 #: Admin_panel/forms/Module/watermark.py:14
-#, fuzzy
-#| msgid "Name is required."
 msgid "image is required."
-msgstr "نام اجباری می باشد"
+msgstr "عکس/تصویر اجباری می باشد"
 
 #: Admin_panel/forms/Module/watermark.py:35
 #: Admin_panel/templates/admin_panel/module/watermark/index.html:18
@@ -742,7 +749,7 @@ msgstr "اندازه عرض به پیکسل"
 
 #: Admin_panel/forms/Module/watermark.py:94
 msgid "Height (Pixel)"
-msgstr "تصویر واترمارک"
+msgstr "اندازه ارتفاع به پیکسل"
 
 #: Admin_panel/forms/Module/watermark.py:103
 msgid "Position"
@@ -818,50 +825,52 @@ msgid ""
 "You cannot set both width and height based on the original image dimensions "
 "at the same time (the watermark will be distorted)."
 msgstr ""
-"نمی‌توانید همزمان عرض و ارتفاع را بر اساس ابعاد اصلی عکس تنظیم کنید (واترمارک تغییر شکل می‌دهد)."
-#: Admin_panel/forms/Post.py:39
+"نمی‌توانید همزمان عرض و ارتفاع را بر اساس ابعاد اصلی عکس تنظیم کنید (واترمارک "
+"تغییر شکل می‌دهد)."
+
+#: Admin_panel/forms/Post.py:42
 #: Admin_panel/templates/admin_panel/posts/show.html:31
 msgid "Summary"
 msgstr "خلاصه"
 
-#: Admin_panel/forms/Post.py:43
+#: Admin_panel/forms/Post.py:46
 msgid "Summary is required."
 msgstr "خلاصه اجباری می باشد"
 
-#: Admin_panel/forms/Post.py:44 Admin_panel/forms/Profile.py:33
+#: Admin_panel/forms/Post.py:47 Admin_panel/forms/Profile.py:33
 #, python-format
 msgid "Summary cannot be more than %(limit_value)d characters."
 msgstr "خلاصه نباید بیشتر از %(limit_value)d کاراکتر باشد."
 
-#: Admin_panel/forms/Post.py:68
+#: Admin_panel/forms/Post.py:71
 msgid "Description is required."
 msgstr "توضیحات اجباری می باشد."
 
-#: Admin_panel/forms/Post.py:75
+#: Admin_panel/forms/Post.py:78
 #: Admin_panel/templates/admin_panel/posts/show.html:72
 msgid "Author"
 msgstr "نویسنده"
 
-#: Admin_panel/forms/Post.py:76
+#: Admin_panel/forms/Post.py:79
 msgid "Select a author..."
 msgstr "انتخاب نویسنده..."
 
-#: Admin_panel/forms/Post.py:78
+#: Admin_panel/forms/Post.py:81
 msgid "Author selection is required."
 msgstr "انتخاب نویسنده اجباری می باشد"
 
-#: Admin_panel/forms/Post.py:95
+#: Admin_panel/forms/Post.py:98
 #: Admin_panel/templates/admin_layouts/sidebar.html:14
 #: Admin_panel/templates/admin_panel/categories/index.html:4
 #: Admin_panel/templates/admin_panel/categories/index.html:26
 msgid "Categories"
 msgstr "دسته بندی ها"
 
-#: Admin_panel/forms/Post.py:97
+#: Admin_panel/forms/Post.py:100
 msgid "Category selection is required."
 msgstr "انتخاب دسته بندی اجباری می باشد."
 
-#: Admin_panel/forms/Post.py:104
+#: Admin_panel/forms/Post.py:107
 #: Admin_panel/templates/admin_layouts/sidebar.html:18
 #: Admin_panel/templates/admin_panel/posts/show.html:39
 #: Admin_panel/templates/admin_panel/tags/index.html:5
@@ -869,27 +878,27 @@ msgstr "انتخاب دسته بندی اجباری می باشد."
 msgid "Tags"
 msgstr "برچسب ها"
 
-#: Admin_panel/forms/Post.py:111
+#: Admin_panel/forms/Post.py:114
 msgid "Page"
 msgstr "صفحه"
 
-#: Admin_panel/forms/Post.py:112
+#: Admin_panel/forms/Post.py:115
 msgid "Select a page..."
 msgstr "انتخاب صفحه..."
 
-#: Admin_panel/forms/Post.py:114
+#: Admin_panel/forms/Post.py:117
 msgid "Page selection is required."
 msgstr "انتخاب صفحه اجباری می باشد"
 
-#: Admin_panel/forms/Post.py:127
+#: Admin_panel/forms/Post.py:130
 msgid "Yes"
 msgstr "بله"
 
-#: Admin_panel/forms/Post.py:128
+#: Admin_panel/forms/Post.py:131
 msgid "No"
 msgstr "خیر"
 
-#: Admin_panel/forms/Post.py:131
+#: Admin_panel/forms/Post.py:134
 #: Admin_panel/templates/admin_layouts/sidebar_module.html:48
 #: Admin_panel/templates/admin_panel/module/watermark/index.html:5
 #: Admin_panel/templates/admin_panel/module/watermark/index.html:11
@@ -897,47 +906,69 @@ msgstr "خیر"
 msgid "Watermark"
 msgstr "واترمارک"
 
-#: Admin_panel/forms/Post.py:237
+#: Admin_panel/forms/Post.py:171 Admin_panel/forms/Post.py:198
+#: Admin_panel/forms/Post.py:211
+msgid "Publish Date"
+msgstr "زمان انتشار"
+
+#: Admin_panel/forms/Post.py:276
 msgid "Description field cannot be empty."
 msgstr "فیلد توضبحات اجباری می باشد."
 
-#: Admin_panel/forms/Post.py:276
+#: Admin_panel/forms/Post.py:315
 msgid "Gallery image"
 msgstr "عکس های گالری"
 
-#: Admin_panel/forms/Post.py:277
+#: Admin_panel/forms/Post.py:316
+#: Admin_panel/templates/admin_panel/posts/create.html:291
 #: Admin_panel/templates/admin_panel/posts/edit.html:276
 msgid "Alt text (SEO)"
 msgstr "متن جایگزین (سئو)"
 
-#: Admin_panel/forms/Post.py:287
+#: Admin_panel/forms/Post.py:326
 msgid "Short description for SEO and accessibility"
 msgstr " توضیحات کوتاه برای سئو و دسترسی‌پذیری"
 
-#: Admin_panel/forms/Post.py:292
+#: Admin_panel/forms/Post.py:331
 msgid "Allowed formats: JPG, PNG, WebP | Max size: 10 MB"
 msgstr "فرمت‌های مجاز: JPG، PNG، WebP | حداکثر حجم: ۱۰ مگابایت"
 
-#: Admin_panel/forms/Post.py:293
+#: Admin_panel/forms/Post.py:332
 msgid "This text is used for SEO and visually impaired users."
 msgstr "این متن برای سئو و کاربران نابینا استفاده می‌شود"
 
-#: Admin_panel/forms/Post.py:300
+#: Admin_panel/forms/Post.py:339
 msgid "Image selection is required."
 msgstr "انتخاب عکس اجباری می باشد"
 
-#: Admin_panel/forms/Post.py:304
+#: Admin_panel/forms/Post.py:343
 msgid "Image size cannot exceed 10 MB."
 msgstr "حجم تصویر نمی‌تواند بیشتر از ۱۰ مگابایت باشد"
 
-#: Admin_panel/forms/Post.py:310
+#: Admin_panel/forms/Post.py:349
 #, python-format
 msgid "File format not allowed. Allowed formats: %(exts)s"
 msgstr " فرمت فایل مجاز نیست. فرمت‌های مجاز: %(exts)s"
 
-#: Admin_panel/forms/Post.py:319
+#: Admin_panel/forms/Post.py:358
 msgid "The uploaded file is not a valid image."
 msgstr "فایل ارسالی یک تصویر معتبر نیست"
+
+#: Admin_panel/forms/Post.py:386
+msgid "Question"
+msgstr "سوال"
+
+#: Admin_panel/forms/Post.py:387
+msgid "Answer"
+msgstr "پاسخ"
+
+#: Admin_panel/forms/Post.py:390
+msgid "Enter the question..."
+msgstr "سوال ..."
+
+#: Admin_panel/forms/Post.py:391
+msgid "Enter the answer..."
+msgstr "جواب ..."
 
 #: Admin_panel/forms/Profile.py:9
 #: Admin_panel/templates/admin_panel/profile/index.html:25
@@ -1060,39 +1091,47 @@ msgid "Between 100 and 160 characters."
 msgstr "بین 100 و 160 کاراکتر باشد"
 
 #: Admin_panel/forms/SiteInfo.py:45
+msgid "Alternate Names"
+msgstr "نام‌های جایگزین"
+
+#: Admin_panel/forms/SiteInfo.py:52
+msgid "Enter each name on a new line."
+msgstr "هر نام را در یک خط جدید وارد کنید."
+
+#: Admin_panel/forms/SiteInfo.py:56
 msgid "Site Logo"
 msgstr "لوگو سایت"
 
-#: Admin_panel/forms/SiteInfo.py:47
+#: Admin_panel/forms/SiteInfo.py:58
 msgid "Recommended: 300x100 or SVG."
 msgstr "پیشنهاد 300x100 باشه یا svg"
 
-#: Admin_panel/forms/SiteInfo.py:52
+#: Admin_panel/forms/SiteInfo.py:63
 #: Admin_panel/templates/admin_panel/setting/index.html:39
 msgid "Site Icon"
 msgstr "آیکون سایت"
 
-#: Admin_panel/forms/SiteInfo.py:54
+#: Admin_panel/forms/SiteInfo.py:65
 msgid "Image must be square and at least 512x512 pixels (PNG or SVG)."
 msgstr "تصویر باید مربع و حداقل 512×512 پیکسل باشد (PNG یا SVG)."
 
-#: Admin_panel/forms/SiteInfo.py:59
+#: Admin_panel/forms/SiteInfo.py:70
 msgid "Head Meta Tags"
 msgstr "متا های تگ head"
 
-#: Admin_panel/forms/SiteInfo.py:69
+#: Admin_panel/forms/SiteInfo.py:80
 msgid "Footer Scripts"
 msgstr "اسکریپت های فوتر"
 
-#: Admin_panel/forms/SiteInfo.py:79
+#: Admin_panel/forms/SiteInfo.py:90
 msgid "robots.txt Content"
 msgstr "محتوای robots.txt"
 
-#: Admin_panel/forms/SiteInfo.py:103
+#: Admin_panel/forms/SiteInfo.py:125
 msgid "The icon must be square (equal width and height)."
 msgstr "ایکون باید مربع باشد (عرض و ارتفاع برابر)."
 
-#: Admin_panel/forms/SiteInfo.py:107
+#: Admin_panel/forms/SiteInfo.py:129
 msgid "The image size must be at least 512x512 pixels."
 msgstr "اندازه تصویر باید حداقل ۵۱۲×۵۱۲ پیکسل باشد."
 
@@ -1151,25 +1190,25 @@ msgstr "یک کاربر با این نام کاربری  در حال حاظر و
 msgid "A user with this email already exists."
 msgstr "یک کاربر با این ایمیل در حال حاظر وجود دارد."
 
-#: Admin_panel/helpers/Email_Config.py:20
+#: Admin_panel/helpers/Email_Config.py:14
 msgid "Email settings not found."
 msgstr "تنظیمات ایمیل یافت نشد."
 
-#: Admin_panel/helpers/Email_Config.py:56
+#: Admin_panel/helpers/Email_Config.py:50
 #, python-format
 msgid "Reply to your message on %(title)s"
 msgstr "پاسخ به پیام شما در سایت %(title)s"
 
-#: Admin_panel/helpers/Email_Config.py:77
+#: Admin_panel/helpers/Email_Config.py:71
 #, python-format
 msgid "%(title)s - Email connection test"
 msgstr "%(title)s - تست اتصال ایمیل"
 
-#: Admin_panel/helpers/Email_Config.py:88
+#: Admin_panel/helpers/Email_Config.py:82
 msgid "Message sent successfully."
 msgstr "پیام با موفقیت ارسال شد."
 
-#: Admin_panel/helpers/Email_Config.py:91
+#: Admin_panel/helpers/Email_Config.py:85
 #, python-format
 msgid "Message failed to send. Error: %(error)s"
 msgstr "ارسال پیام با خطا مواجه شد. خطا: %(error)s"
@@ -1200,7 +1239,7 @@ msgstr "%(username)s خوش آمدی"
 #: Admin_panel/templates/admin_panel/module/redirect/index.html:47
 #: Admin_panel/templates/admin_panel/module/socialMedia/index.html:47
 #: Admin_panel/templates/admin_panel/page/index.html:47
-#: Admin_panel/templates/admin_panel/posts/index.html:51
+#: Admin_panel/templates/admin_panel/posts/index.html:55
 #: Admin_panel/templates/admin_panel/sections/index.html:49
 #: Admin_panel/templates/admin_panel/setting/index.html:4
 #: Admin_panel/templates/admin_panel/setting/index.html:9
@@ -1258,7 +1297,7 @@ msgstr "صفحات"
 #: Admin_panel/templates/admin_layouts/sidebar.html:45
 #: Admin_panel/templates/admin_panel/comments/index.html:5
 #: Admin_panel/templates/admin_panel/comments/index.html:27
-#: Admin_panel/templates/admin_panel/dashboard.html:29
+#: Admin_panel/templates/admin_panel/dashboard.html:31
 msgid "Comments"
 msgstr "نظرات"
 
@@ -1345,14 +1384,14 @@ msgstr "ایجاد دسته بندی جدید"
 #: Admin_panel/templates/admin_panel/module/Adv_text/create.html:116
 #: Admin_panel/templates/admin_panel/module/form_builder/create.html:58
 #: Admin_panel/templates/admin_panel/module/form_builder/field/create.html:129
-#: Admin_panel/templates/admin_panel/module/media/create.html:58
+#: Admin_panel/templates/admin_panel/module/media/create.html:86
 #: Admin_panel/templates/admin_panel/module/menu_builder/create.html:58
 #: Admin_panel/templates/admin_panel/module/menu_builder/link/create.html:132
 #: Admin_panel/templates/admin_panel/module/redirect/create.html:72
 #: Admin_panel/templates/admin_panel/module/socialMedia/create.html:114
 #: Admin_panel/templates/admin_panel/module/watermark/create.html:175
 #: Admin_panel/templates/admin_panel/page/create.html:118
-#: Admin_panel/templates/admin_panel/posts/create.html:257
+#: Admin_panel/templates/admin_panel/posts/create.html:378
 #: Admin_panel/templates/admin_panel/sections/create.html:160
 #: Admin_panel/templates/admin_panel/tags/create.html:118
 #: Admin_panel/templates/admin_panel/users/create.html:113
@@ -1371,8 +1410,8 @@ msgstr "ثبت"
 #: Admin_panel/templates/admin_panel/module/form_builder/edit.html:58
 #: Admin_panel/templates/admin_panel/module/form_builder/field/create.html:130
 #: Admin_panel/templates/admin_panel/module/form_builder/field/edit.html:130
-#: Admin_panel/templates/admin_panel/module/media/create.html:59
-#: Admin_panel/templates/admin_panel/module/media/edit.html:60
+#: Admin_panel/templates/admin_panel/module/media/create.html:87
+#: Admin_panel/templates/admin_panel/module/media/edit.html:89
 #: Admin_panel/templates/admin_panel/module/menu_builder/create.html:59
 #: Admin_panel/templates/admin_panel/module/menu_builder/edit.html:59
 #: Admin_panel/templates/admin_panel/module/menu_builder/link/create.html:133
@@ -1385,13 +1424,13 @@ msgstr "ثبت"
 #: Admin_panel/templates/admin_panel/module/watermark/edit.html:177
 #: Admin_panel/templates/admin_panel/page/create.html:119
 #: Admin_panel/templates/admin_panel/page/edit.html:121
-#: Admin_panel/templates/admin_panel/posts/create.html:258
-#: Admin_panel/templates/admin_panel/posts/edit.html:316
+#: Admin_panel/templates/admin_panel/posts/create.html:379
+#: Admin_panel/templates/admin_panel/posts/edit.html:372
 #: Admin_panel/templates/admin_panel/profile/edit.html:131
 #: Admin_panel/templates/admin_panel/profile/reset-password.html:58
 #: Admin_panel/templates/admin_panel/sections/create.html:161
 #: Admin_panel/templates/admin_panel/sections/edit.html:118
-#: Admin_panel/templates/admin_panel/setting/edit.html:135
+#: Admin_panel/templates/admin_panel/setting/edit.html:150
 #: Admin_panel/templates/admin_panel/tags/create.html:119
 #: Admin_panel/templates/admin_panel/tags/edit.html:120
 #: Admin_panel/templates/admin_panel/users/edit.html:115
@@ -1417,7 +1456,7 @@ msgstr "ویرایش دسته بندی"
 #: Admin_panel/templates/admin_panel/module/form_builder/field/edit.html:129
 #: Admin_panel/templates/admin_panel/module/form_builder/field/index.html:69
 #: Admin_panel/templates/admin_panel/module/form_builder/index.html:63
-#: Admin_panel/templates/admin_panel/module/media/edit.html:59
+#: Admin_panel/templates/admin_panel/module/media/edit.html:88
 #: Admin_panel/templates/admin_panel/module/media/index.html:90
 #: Admin_panel/templates/admin_panel/module/media/show.html:37
 #: Admin_panel/templates/admin_panel/module/menu_builder/edit.html:58
@@ -1432,8 +1471,8 @@ msgstr "ویرایش دسته بندی"
 #: Admin_panel/templates/admin_panel/module/watermark/index.html:97
 #: Admin_panel/templates/admin_panel/page/edit.html:120
 #: Admin_panel/templates/admin_panel/page/index.html:63
-#: Admin_panel/templates/admin_panel/posts/edit.html:315
-#: Admin_panel/templates/admin_panel/posts/index.html:73
+#: Admin_panel/templates/admin_panel/posts/edit.html:371
+#: Admin_panel/templates/admin_panel/posts/index.html:77
 #: Admin_panel/templates/admin_panel/posts/show.html:4
 #: Admin_panel/templates/admin_panel/posts/show.html:12
 #: Admin_panel/templates/admin_panel/profile/edit.html:130
@@ -1441,7 +1480,7 @@ msgstr "ویرایش دسته بندی"
 #: Admin_panel/templates/admin_panel/profile/reset-password.html:57
 #: Admin_panel/templates/admin_panel/sections/edit.html:117
 #: Admin_panel/templates/admin_panel/sections/index.html:83
-#: Admin_panel/templates/admin_panel/setting/edit.html:134
+#: Admin_panel/templates/admin_panel/setting/edit.html:149
 #: Admin_panel/templates/admin_panel/setting/index.html:49
 #: Admin_panel/templates/admin_panel/tags/edit.html:119
 #: Admin_panel/templates/admin_panel/tags/index.html:64
@@ -1461,7 +1500,7 @@ msgstr "بروزرسانی"
 #: Admin_panel/templates/admin_panel/module/redirect/index.html:37
 #: Admin_panel/templates/admin_panel/module/socialMedia/index.html:38
 #: Admin_panel/templates/admin_panel/page/index.html:38
-#: Admin_panel/templates/admin_panel/posts/index.html:39
+#: Admin_panel/templates/admin_panel/posts/index.html:43
 #: Admin_panel/templates/admin_panel/sections/index.html:38
 #: Admin_panel/templates/admin_panel/tags/index.html:37
 #: Admin_panel/templates/admin_panel/users/index.html:37
@@ -1479,7 +1518,7 @@ msgstr "فیلتر کردن"
 #: Admin_panel/templates/admin_panel/module/redirect/index.html:38
 #: Admin_panel/templates/admin_panel/module/socialMedia/index.html:39
 #: Admin_panel/templates/admin_panel/page/index.html:39
-#: Admin_panel/templates/admin_panel/posts/index.html:40
+#: Admin_panel/templates/admin_panel/posts/index.html:44
 #: Admin_panel/templates/admin_panel/sections/index.html:39
 #: Admin_panel/templates/admin_panel/tags/index.html:38
 #: Admin_panel/templates/admin_panel/users/index.html:38
@@ -1499,8 +1538,11 @@ msgstr "برداشتن فیلتر"
 #: Admin_panel/templates/admin_panel/module/menu_builder/link/index.html:75
 #: Admin_panel/templates/admin_panel/module/redirect/index.html:69
 #: Admin_panel/templates/admin_panel/module/socialMedia/index.html:69
-#: Admin_panel/templates/admin_panel/posts/create.html:236
-#: Admin_panel/templates/admin_panel/posts/index.html:78
+#: Admin_panel/templates/admin_panel/posts/create.html:330
+#: Admin_panel/templates/admin_panel/posts/create.html:353
+#: Admin_panel/templates/admin_panel/posts/edit.html:312
+#: Admin_panel/templates/admin_panel/posts/edit.html:334
+#: Admin_panel/templates/admin_panel/posts/index.html:82
 #: Admin_panel/templates/admin_panel/posts/show.html:17
 #: Admin_panel/templates/admin_panel/sections/index.html:89
 #: Admin_panel/templates/admin_panel/tags/index.html:69
@@ -1536,7 +1578,7 @@ msgstr "تعداد فرزندان"
 #: Admin_panel/templates/admin_panel/comments/index.html:73
 #: Admin_panel/templates/admin_panel/comments/show.html:79
 #: Admin_panel/templates/admin_panel/module/media/index.html:89
-#: Admin_panel/templates/admin_panel/posts/index.html:72
+#: Admin_panel/templates/admin_panel/posts/index.html:76
 msgid "Show"
 msgstr "نمایش"
 
@@ -1625,16 +1667,20 @@ msgid "Top posts"
 msgstr "برترین نوشته ها"
 
 #: Admin_panel/templates/admin_panel/dashboard.html:16
-#: Admin_panel/templates/admin_panel/posts/index.html:50
+#: Admin_panel/templates/admin_panel/posts/index.html:54
 #: Admin_panel/templates/admin_panel/posts/show.html:71
 msgid "Views count"
 msgstr "تعداد ویو"
 
-#: Admin_panel/templates/admin_panel/dashboard.html:32
+#: Admin_panel/templates/admin_panel/dashboard.html:17
+msgid "Returning Views"
+msgstr "بازدیدهای مجدد"
+
+#: Admin_panel/templates/admin_panel/dashboard.html:34
 msgid "Number of unseen comments"
 msgstr "تعداد نظرات دیده نشده"
 
-#: Admin_panel/templates/admin_panel/dashboard.html:41
+#: Admin_panel/templates/admin_panel/dashboard.html:43
 msgid "Number of unread messages"
 msgstr "تعداد پیام های دیده نشده"
 
@@ -1713,7 +1759,7 @@ msgid "Create a new media"
 msgstr "ایجاد رسانه جدید"
 
 #: Admin_panel/templates/admin_panel/module/media/edit.html:5
-#: Admin_panel/templates/admin_panel/module/media/edit.html:11
+#: Admin_panel/templates/admin_panel/module/media/edit.html:12
 msgid "Update media"
 msgstr "ویرایش رسانه"
 
@@ -1861,12 +1907,43 @@ msgstr "ویرایش صفحه"
 msgid "Create a new post"
 msgstr "ایجاد نوشته جدید"
 
-#: Admin_panel/templates/admin_panel/posts/create.html:246
-#: Admin_panel/templates/admin_panel/posts/edit.html:292
+#: Admin_panel/templates/admin_panel/posts/create.html:268
+#: Admin_panel/templates/admin_panel/posts/edit.html:253
+msgid "Delete image"
+msgstr "حذف عکس"
+
+#: Admin_panel/templates/admin_panel/posts/create.html:272
+#: Admin_panel/templates/admin_panel/posts/create.html:296
+#: Admin_panel/templates/admin_panel/posts/edit.html:257
+#: Admin_panel/templates/admin_panel/posts/edit.html:281
+msgid "Remove row"
+msgstr "حذف ردیف"
+
+#: Admin_panel/templates/admin_panel/posts/create.html:281
+#: Admin_panel/templates/admin_panel/posts/edit.html:266
+msgid "Add image to gallery"
+msgstr "اضافه کردن عکس به گالری"
+
+#: Admin_panel/templates/admin_panel/posts/create.html:287
+#: Admin_panel/templates/admin_panel/posts/edit.html:272
+msgid "Choose new image"
+msgstr "انتخاب عکس جدید"
+
+#: Admin_panel/templates/admin_panel/posts/create.html:304
+msgid "Frequently Asked Questions"
+msgstr "سوالات متداول"
+
+#: Admin_panel/templates/admin_panel/posts/create.html:362
+#: Admin_panel/templates/admin_panel/posts/edit.html:343
+msgid "Add New FAQ"
+msgstr "اضافه کردن سوال جدید"
+
+#: Admin_panel/templates/admin_panel/posts/create.html:367
+#: Admin_panel/templates/admin_panel/posts/edit.html:348
 msgid "Select your form"
 msgstr "فرم رو انتخاب کن"
 
-#: Admin_panel/templates/admin_panel/posts/create.html:249
+#: Admin_panel/templates/admin_panel/posts/create.html:370
 msgid "Select form..."
 msgstr "انتخاب فرم..."
 
@@ -1875,28 +1952,11 @@ msgstr "انتخاب فرم..."
 msgid "Update post"
 msgstr "ویرایش نوشته"
 
-#: Admin_panel/templates/admin_panel/posts/edit.html:253
-msgid "Delete image"
-msgstr "حذف عکس"
-
-#: Admin_panel/templates/admin_panel/posts/edit.html:257
-#: Admin_panel/templates/admin_panel/posts/edit.html:281
-msgid "Remove row"
-msgstr "حذف ردیف"
-
-#: Admin_panel/templates/admin_panel/posts/edit.html:266
-msgid "Add image to gallery"
-msgstr "اضافه کردن عکس به گالری"
-
-#: Admin_panel/templates/admin_panel/posts/edit.html:272
-msgid "Choose new image"
-msgstr "انتخاب عکس جدید"
-
-#: Admin_panel/templates/admin_panel/posts/edit.html:297
+#: Admin_panel/templates/admin_panel/posts/edit.html:353
 msgid "-- No form --"
 msgstr "-- بدون فرم --"
 
-#: Admin_panel/templates/admin_panel/posts/index.html:49
+#: Admin_panel/templates/admin_panel/posts/index.html:53
 msgid "Comments count"
 msgstr "تعداد نظرات"
 
@@ -2039,22 +2099,22 @@ msgid "Media '%(title)s' has been deactivated."
 msgstr "مدیا '%(title)s' غیرفعال شد"
 
 # python-format
-#: Admin_panel/views/Modules/MenuBuilder.py:148
+#: Admin_panel/views/Modules/MenuBuilder.py:142
 #, python-format
 msgid "Menu '%(title)s' has been activated."
 msgstr "منو '%(title)s' فعال شد"
 
-#: Admin_panel/views/Modules/MenuBuilder.py:153
+#: Admin_panel/views/Modules/MenuBuilder.py:147
 #, python-format
 msgid "Menu '%(title)s' has been deactivated."
 msgstr "منو '%(title)s' غیرفعال شد"
 
-#: Admin_panel/views/Modules/MenuBuilder.py:278
+#: Admin_panel/views/Modules/MenuBuilder.py:261
 #, python-format
 msgid "Link '%(title)s' has been activated."
 msgstr "لینک '%(title)s' فعال شد"
 
-#: Admin_panel/views/Modules/MenuBuilder.py:283
+#: Admin_panel/views/Modules/MenuBuilder.py:266
 #, python-format
 msgid "Link '%(title)s' has been deactivated."
 msgstr "لینک '%(title)s' غیرفعال شد"
@@ -2079,6 +2139,25 @@ msgstr "آدرس '%(url)s' فعال شد"
 msgid "URL '%(url)s' has been deactivated."
 msgstr "آدرس '%(url)s' غیرفعال شد"
 
+# python-format
+#: Admin_panel/views/Post.py:175 Admin_panel/views/Post.py:383
+#, python-format
+msgid "Field '%(label)s' is required."
+msgstr "فیلد '%(label)s' فعال شد"
+
+#: Admin_panel/views/Post.py:189 Admin_panel/views/Post.py:397
+msgid "Please enter a valid number."
+msgstr "لطفا یک عدد صحیح وارد کنید"
+
+#: Admin_panel/views/Post.py:196
+msgid "The entered value is not valid."
+msgstr "مقدار وارد شده معتبر نیست"
+
+#: Admin_panel/views/Post.py:199
+#, python-format
+msgid "Error in '%(label)s': %(message)s"
+msgstr "خطا در '%(label)s': %(message)s"
+
 #: Admin_panel/views/Sections.py:73
 #, python-format
 msgid "Section '%(title)s' has been activated."
@@ -2091,10 +2170,6 @@ msgstr "بخش '%(title)s' غیرفعال شد"
 
 #: config/settings.py:145
 msgid "فارسی"
-msgstr ""
-
-#: config/settings.py:146
-msgid "English"
 msgstr ""
 
 #~ msgid "Register"

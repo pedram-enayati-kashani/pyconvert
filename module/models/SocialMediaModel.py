@@ -12,7 +12,7 @@ class SocialMedia(models.Model):
     status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='inactive')
     icon = models.ImageField(upload_to=upload_image_socialMedia, verbose_name="ایکون",null=True,blank=True)
     target_blank = models.BooleanField(default=False, verbose_name="باز شدن در تب جدید")
-    lang = models.CharField(max_length=2, default='fa', db_index=True,null=True, blank=True)
+    lang = models.CharField(max_length=2, default='fa', db_index=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

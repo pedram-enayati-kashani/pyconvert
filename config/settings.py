@@ -54,13 +54,14 @@ INSTALLED_APPS = [
     'sorl.thumbnail',
     'captcha',
     'django_vite',
+    'jalali_date',
 ]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
-    'Admin_panel.middleware.smart_i18n.SmartUrlLanguageMiddleware',
     'django.middleware.locale.LocaleMiddleware',
+    'Admin_panel.middleware.smart_i18n.SmartUrlLanguageMiddleware',
     'django.middleware.common.CommonMiddleware',
     'Client.middleware.Redirect.RedirectMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -307,7 +308,7 @@ DJANGO_VITE = {
         "dev_server_protocol": VITE_PROTOCOL,
         "dev_server_host": env.str("VITE_DEV_HOST", default="192.168.10.103"),
         "dev_server_port": env.int("VITE_DEV_PORT", default=5173),
-        "static_url_prefix": "" if DEBUG else "dist",
+        "static_url_prefix": "", # ✅ حالا اینجا باید static باشد
         "manifest_path": MANIFEST_FILE,
     }
 }

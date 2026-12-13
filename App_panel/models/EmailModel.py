@@ -6,7 +6,7 @@ class EmailSettings(models.Model):
     host = models.CharField(max_length=255, verbose_name='سرور خروجی')
     port = models.PositiveIntegerField(default=25, verbose_name='پورت smtp')
     sender_email = models.EmailField(verbose_name='ایمیل ارسال کننده')
-    lang = models.CharField(max_length=2, default='fa', db_index=True,null=True, blank=True)
+    lang = models.CharField(max_length=2, default='fa', db_index=True, blank=True)
     sender_name = models.CharField(max_length=255, verbose_name='نام ارسال کننده')
     charset = models.CharField(max_length=50, default='UTF-8', verbose_name='فرمت نوشتاری')
     use_authentication = models.BooleanField(default=True, verbose_name='احراز هویت')

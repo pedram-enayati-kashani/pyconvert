@@ -14,7 +14,7 @@ class Tag(models.Model):
     description_seo = models.TextField(max_length=160, null=True, blank=True, verbose_name="توضیحات گوگل")
     slug = models.SlugField(null=False,db_index=True, verbose_name="اسلاک", max_length=255,allow_unicode=True,blank=True)
     image = models.ImageField(upload_to=upload_image_tags, verbose_name="عکس", null=True, blank=True)
-    lang = models.CharField(max_length=2, default='fa', db_index=True,null=True, blank=True)
+    lang = models.CharField(max_length=2, default='fa', db_index=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

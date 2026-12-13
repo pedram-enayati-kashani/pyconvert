@@ -3,20 +3,25 @@ from django import forms
 from django_ckeditor_5.widgets import CKEditor5Widget
 from django.utils.translation import gettext_lazy as _
 from django.utils import translation
-from App_panel.models.PostModel import Post, PostGallery
+from django.forms import inlineformset_factory
+from django.utils.html import strip_tags
+from django.core.validators import RegexValidator
+from jalali_date.fields import JalaliDateField
+from jalali_date.widgets import AdminJalaliDateWidget
+from datetime import datetime, time  # ✅ برای تنظیم ساعت ۱۲ ظهر
+
+from App_panel.models.PostModel import Post, PostGallery, PostFAQ
 from App_panel.models.UsersModel import Users
 from App_panel.models.SectionModel import Section
 from App_panel.models.CategoriesModel import Category
 from App_panel.models.TagModel import Tag
 from App_panel.models.PageModel import Page
-from django.forms import inlineformset_factory
-from django.utils.html import strip_tags
-from django.core.validators import RegexValidator
+
 
 class PostForm(forms.ModelForm):
-    # region  field
+    # region fields
     title = forms.CharField(
-        label= _("Title"),
+        label=_("Title"),
         max_length=120,
         error_messages={
             'required': _("Title is required."),
@@ -81,7 +86,7 @@ class PostForm(forms.ModelForm):
     )
 
     section = forms.ModelChoiceField(
-        queryset=Section.objects.filter(status='active',type="post"),
+        queryset=Section.objects.filter(status='active', type="post"),
         label=_("Section"),
         empty_label=_("Select a section..."),
         error_messages={
@@ -96,14 +101,14 @@ class PostForm(forms.ModelForm):
         error_messages={
             'required': _("Category selection is required."),
         },
-        widget=forms.SelectMultiple(attrs={'class': 'form-control','style': 'height: 250px;'})
+        widget=forms.SelectMultiple(attrs={'class': 'form-control', 'style': 'height: 250px;'})
     )
 
     tags = forms.ModelMultipleChoiceField(
         queryset=Tag.objects.filter(status='published'),
         label=_("Tags"),
         required=False,
-        widget=forms.SelectMultiple(attrs={'class': 'form-control','style': 'height: 250px;'})
+        widget=forms.SelectMultiple(attrs={'class': 'form-control', 'style': 'height: 250px;'})
     )
 
     pages = forms.ModelChoiceField(
@@ -122,7 +127,7 @@ class PostForm(forms.ModelForm):
         widget=forms.ClearableFileInput(attrs={'class': 'form-control'})
     )
 
-    watermark = forms.ChoiceField(  # یا TypedChoiceField
+    watermark = forms.ChoiceField(
         choices=[
             ('active', _('Yes')),
             ('inactive', _('No')),
@@ -164,13 +169,25 @@ class PostForm(forms.ModelForm):
             "Auto-generated from title. If left empty, uses title value. Duplicates are handled by appending numbers for uniqueness.")
     )
 
+    published_at = JalaliDateField(
+        label=_("Publish Date"),
+        required=False,
+        widget=AdminJalaliDateWidget(
+            attrs={
+                'class': 'form-control',
+                'placeholder': '۱۴۰۵/۰۹/۰۹',
+            }
+        )
+    )
+
     # endregion
+
     class Meta:
         model = Post
         fields = [
-            'title', 'title_search', 'summery', 'summery_search','body',
-            'user','section','categories','tags','pages','image',
-            'watermark','status','slug'
+            'title', 'title_search', 'summery', 'summery_search', 'body',
+            'user', 'section', 'categories', 'tags', 'pages', 'image',
+            'watermark', 'status', 'slug', 'published_at',
         ]
 
     def __init__(self, *args, user=None, request=None, **kwargs):
@@ -181,28 +198,33 @@ class PostForm(forms.ModelForm):
 
         super().__init__(*args, **kwargs)
 
+        if self.lang != "fa":
+            self.fields["published_at"] = forms.DateField(
+                label=_("Publish Date"),
+                required=False,
+                widget=forms.DateInput(
+                    attrs={
+                        "class": "form-control",
+                        "type": "date",
+                    },
+                    format="%Y-%m-%d"
+                ),
+                input_formats=["%Y-%m-%d"]
+            )
+
         self.fields['section'].queryset = Section.objects.filter(
-            status='active',
-            type='post',
-            lang=self.lang,
+            status='active', type='post', lang=self.lang,
         )
-
         self.fields['categories'].queryset = Category.objects.filter(
-            status='published',
-            lang=self.lang,
+            status='published', lang=self.lang,
         )
-
         self.fields['tags'].queryset = Tag.objects.filter(
-            status='published',
-            lang=self.lang,
+            status='published', lang=self.lang,
         )
-
         self.fields['pages'].queryset = Page.objects.filter(
-            status='active',
-            lang=self.lang,
+            status='active', lang=self.lang,
         )
 
-        # region check if user is author or not
         if user and user.groups.filter(name="author").exists():
             self.fields['status'].choices = [
                 ('draft', _('Draft')),
@@ -255,6 +277,16 @@ class PostForm(forms.ModelForm):
                 )
 
         return slug
+
+    def clean_published_at(self):
+        published_at = self.cleaned_data.get('published_at')
+        if not published_at:
+            return None
+
+        if isinstance(published_at, datetime):
+            return published_at.replace(hour=12, minute=0, second=0, microsecond=0)
+        else:
+            return datetime.combine(published_at, time(12, 0))
     # endregion
 
     def save(self, commit=True):
@@ -268,7 +300,9 @@ class PostForm(forms.ModelForm):
 
         return instance
 
+
 class PostGalleryForm(forms.ModelForm):
+    # ... (بدون تغییر) ...
     class Meta:
         model = PostGallery
         fields = ['image', 'alt_text']
@@ -300,7 +334,7 @@ class PostGalleryForm(forms.ModelForm):
                 raise forms.ValidationError(_('Image selection is required.'))
             return self.instance.image
 
-        if image.size > 10 * 1024 * 1024:  # 10MB
+        if image.size > 10 * 1024 * 1024:
             raise forms.ValidationError(_('Image size cannot exceed 10 MB.'))
 
         ext = image.name.split('.')[-1].lower()
@@ -337,4 +371,31 @@ PostGalleryFormSet = inlineformset_factory(
     validate_max=False,
     max_num=20,
     fields=['image', 'alt_text'],
+)
+
+
+class PostFAQForm(forms.ModelForm):
+    # ... (بدون تغییر) ...
+    class Meta:
+        model = PostFAQ
+        fields = ['question', 'answer']
+        labels = {
+            'question': _('Question'),
+            'answer': _('Answer'),
+        }
+        widgets = {
+            'question': forms.TextInput(attrs={'class': 'form-control', 'placeholder': _('Enter the question...')}),
+            'answer': forms.Textarea(
+                attrs={'class': 'form-control', 'rows': 3, 'placeholder': _('Enter the answer...')}),
+        }
+
+
+PostFAQFormSet = inlineformset_factory(
+    Post,
+    PostFAQ,
+    form=PostFAQForm,
+    extra=1,
+    can_delete=True,
+    max_num=20,
+    fields=['question', 'answer']
 )

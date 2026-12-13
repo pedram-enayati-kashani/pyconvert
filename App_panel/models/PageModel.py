@@ -26,7 +26,7 @@ class Page(models.Model):
     description_seo = models.TextField(null=True, verbose_name="توضیحات گوگل", blank=True)
     slug = models.SlugField(default='', null=False, db_index=True, verbose_name="اسلاگ", max_length=255,allow_unicode=True,blank=True)
     image = models.ImageField(upload_to=upload_image_pages, verbose_name="عکس", null=True, blank=True)
-    lang = models.CharField(max_length=2, default='fa', db_index=True,null=True, blank=True)
+    lang = models.CharField(max_length=2, default='fa', db_index=True, blank=True)
     status = models.CharField(max_length=10, db_index=True, default='active', verbose_name="فعال / غیرفعال")
     is_deleted = models.BooleanField(default=False,db_index=True, verbose_name="حذف شده / نشده")
     created_at = models.DateTimeField(auto_now_add=True)

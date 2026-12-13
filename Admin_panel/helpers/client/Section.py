@@ -4,6 +4,10 @@ from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404
 from Admin_panel.helpers.lang import getLang
 from Admin_panel.helpers.client.most_visited import get_popular_by_days
+from django.db.models import Prefetch, Q
+from django.utils import timezone
+from django.utils import timezone
+
 
 def GetSecPosts(slug):
     """get posts of section"""
@@ -13,11 +17,15 @@ def GetSecPosts(slug):
     if data:
         return data
 
-    section = Section.objects.filter(slug=slug,status="active",type="post").first()
+    section = Section.objects.filter(slug=slug, status="active", type="post").first()
     if not section:
         return {}
+
+    published_filter = Q(published_at__isnull=True) | Q(published_at__lte=timezone.now())
+
     posts = (
         Post.objects
+        .filter(published_filter)  # ✅ اعمال فیلتر
         .filter(status="published", section=section)
         .select_related("user")
         .prefetch_related("tags", "categories")
@@ -32,6 +40,7 @@ def GetSecPosts(slug):
     cache.set(cache_key, data, 600)
     return data
 
+
 def get_section_posts_all(section_slug, page, per_page=15):
     version_key = f"section_posts_version:{getLang()}:{section_slug}"
     version = cache.get(version_key, 1)
@@ -42,17 +51,21 @@ def get_section_posts_all(section_slug, page, per_page=15):
         return data
 
     section = get_object_or_404(
-            Section.objects.filter(
+        Section.objects.filter(
             slug=section_slug,
             status="active",
-            type = "post")
-            .only('title','title_seo','image','description','description_seo','slug').order_by("id")
+            type="post")
+        .only('title', 'title_seo', 'image', 'description', 'description_seo', 'slug').order_by("id")
     )
+
+    published_filter = Q(published_at__isnull=True) | Q(published_at__lte=timezone.now())
 
     posts = (
         Post.objects
+        .filter(published_filter)
         .filter(section=section, status="published")
-        .only('title','image','summery','created_at','slug','watermark')
+        .only('title', 'image', 'summery', 'created_at', 'slug', 'watermark',
+              'published_at')
         .order_by("-updated_at")
     )
 
@@ -71,7 +84,6 @@ def get_section_posts_all(section_slug, page, per_page=15):
     return data
 
 
-
 def GetSection(slug):
     cache_key = f"section:{getLang()}:{slug}"
     data = cache.get(cache_key)
@@ -85,6 +97,7 @@ def GetSection(slug):
 
     cache.set(cache_key, data, 600)
     return data
+
 
 def GetMostVisitedSection(slug, days=30):
     cache_key = f"section_mostVisited:{getLang()}:{slug}:days:{days}"
@@ -102,6 +115,7 @@ def GetMostVisitedSection(slug, days=30):
         return data
 
     posts = get_popular_by_days(days=days, limit=section.display_number)
+
     data = {
         "section": section,
         "posts": posts,

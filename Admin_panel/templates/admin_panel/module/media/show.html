@@ -1,7 +1,7 @@
 {% extends "admin_layouts/layouts.html" %}
-{% load django_vite %}
+{% load django_vite i18n %}
 {% block meta %}
-    {% vite_asset 'assets/js/main.jsx' %}
+    {% vite_asset 'static/assets/js/main.js' %}
     <title>{% translate "Media Details" %} - {{ media_object.title }}</title>
 {% endblock %}
 

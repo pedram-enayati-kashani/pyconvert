@@ -36,7 +36,7 @@ class Post(models.Model):
     tags = models.ManyToManyField(Tag, related_name="tags", verbose_name="برچسب", blank=True)
     pages = models.ForeignKey(Page, on_delete=models.SET_NULL, related_name="pages", verbose_name="صفحات",default=1,null=True, blank=True)
     image = models.ImageField(upload_to=upload_image_Post_path, verbose_name="عکس")
-    lang = models.CharField(max_length=2, default='fa', db_index=True,null=True, blank=True)
+    lang = models.CharField(max_length=2, default='fa', db_index=True, blank=True)
     status = models.CharField(max_length=10,db_index=True, default='active', verbose_name="فعال / غیرفعال")
     slug = models.SlugField(default='', null=False, db_index=True, max_length=255, allow_unicode=True,blank=True)
     is_deleted = models.BooleanField(default=False, db_index=True,verbose_name="حذف شده / نشده")
@@ -44,6 +44,7 @@ class Post(models.Model):
     view_numbers = models.IntegerField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+    published_at = models.DateTimeField(null=True, blank=True, db_index=True)
     objects = PostManager()
     all_objects = models.Manager()
     # def get_absolute_url(self):
@@ -112,3 +113,18 @@ class PostGallery(models.Model):
 
     def __str__(self):
         return f"تصویر برای پست: {self.post.title}"
+
+
+class PostFAQ(models.Model):
+    post = models.ForeignKey(Post, on_delete=models.CASCADE, related_name='faqs')
+    question = models.CharField(max_length=255, verbose_name="سوال")
+    answer = models.TextField(verbose_name="پاسخ")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "سوال متداول"
+        verbose_name_plural = "سوالات متداول"
+
+    def __str__(self):
+        return self.question

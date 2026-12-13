@@ -41,6 +41,17 @@ class SiteInfoForm(forms.ModelForm):
         }),
     )
 
+    alternate_names = forms.CharField(
+        label=_('Alternate Names'),
+        required=False,
+        widget=forms.Textarea(attrs={
+            'class': 'form-control',
+            'rows': 4,
+            'placeholder': 'Agahima\nJahannama\n...'
+        }),
+        help_text=_("Enter each name on a new line.")
+    )
+
     logo = forms.ImageField(
         label=_('Site Logo'),
         required=False,
@@ -87,7 +98,18 @@ class SiteInfoForm(forms.ModelForm):
 
     class Meta:
         model = SiteInfo
-        fields = ['title', 'title_seo', 'description_seo', 'logo', 'favicon', 'headMeta', 'footerScript', 'robotsText']
+        fields = ['title', 'title_seo', 'description_seo', 'alternate_names', 'logo', 'favicon', 'headMeta', 'footerScript', 'robotsText']
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance and self.instance.pk and self.instance.alternate_names:
+            self.initial['alternate_names'] = '\n'.join(self.instance.alternate_names)
+
+    def clean_alternate_names(self):
+        data = self.cleaned_data.get('alternate_names')
+        if data:
+            return [name.strip() for name in data.splitlines() if name.strip()]
+        return []
 
     def clean_favicon(self):
         favicon = self.cleaned_data.get("favicon")
